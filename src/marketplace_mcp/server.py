@@ -768,6 +768,10 @@ def search_marketplace(query: str, platforms: list[str] | None = None,
 
     platforms — список id (по умолчанию встроенные: plati, funpay). Для поиска по
     внешнему MCP укажите его platform id (см. list_platforms).
+    Wildberries: при проверке браузера остановитесь и попросите пользователя
+    пройти её в отдельном профиле Chrome. После подтверждения повторите поиск
+    в том же профиле (WB_TRANSPORT=dom). Не переносите cookies или токены в API.
+    Цены WB Кошелька (raw.price_kind=wallet) указывайте отдельно от обычных.
     """
     err = _check_query(query)
     if err:

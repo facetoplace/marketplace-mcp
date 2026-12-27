@@ -88,6 +88,21 @@ def test_ebay_browse_amount_is_not_rubles():
     assert offer["price_rub"] is None and not offer["rankable"]
 
 
+def test_wildberries_wrapped_search_preserves_prices_and_failures():
+    item = {"nm_id": 13, "name": "Kettle", "price_rub": 990, "price_kind": "wallet"}
+    payload = {"result": {"items": [item, item], "meta": {"healthy": False}}}
+    result = search("wildberries", payload, limit=1)
+    assert result["count"] == 1 and result["warning"]
+    offer = result["offers"][0]
+    assert offer["price_rub"] == 990 and not offer["rankable"] and offer["raw"]["price_kind"] == "wallet"
+    assert search("wildberries", {"result": {"status": "no_results"}})["count"] == 0
+    failure = search("wildberries", {"result": {"error": "challenge_required"}}, is_error=True)
+    assert failure["requires_user_action"] and not failure["offers"]
+    assert search("wildberries", {**payload, "status_code": 429})["status_code"] == 429
+    assert search("wildberries", payload, is_error=True)["error"]
+    assert search("ozon", payload)["error"]
+
+
 def test_store_search_fields_and_currency():
     cases = {
         "ozon": ({"sku": 71, "price": 199, "price_original": 220}, 71, 199),
@@ -145,6 +160,14 @@ def test_forbidden_has_scoped_network_help_without_leaking_upstream_data():
         assert result["error"] and "SOCKS" not in str(result)
     unstructured = search("ozon", "private message mentions HTTP 403", is_error=True)
     assert "status_code" not in unstructured and "private" not in str(unstructured)
+
+
+def test_wildberries_498_requests_manual_check_without_assuming_captcha():
+    payload = {"status_code": 498, "error": "transport_down"}
+    result = search("wildberries", payload)
+    assert result["requires_user_action"] and result["provider_error"] == "transport_down"
+    assert "Chrome" in result["diagnostic"] and "VPNBox" not in result["diagnostic"]
+    assert not search("ozon", payload).get("requires_user_action")
 
 
 def test_auth_challenge_and_throttling_do_not_suggest_network_changes():

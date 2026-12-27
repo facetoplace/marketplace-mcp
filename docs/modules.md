@@ -66,6 +66,15 @@ A separate read-only search on 2026-12-27 used `search_marketplace` at `dfed7d6`
 
 For a re-review run `python tests/run_tests.py`, inspect `external_tools` in a private profile and compare the exact search name and required fields with the [bindings](../src/marketplace_mcp/providers). Test one authorized search separately before reporting live coverage. Record the date, region, source revision and limits in the [registry](integrations.csv); never record credentials or a precise address.
 
+## Wildberries: browser checks and agent handoff
+
+1. Use a dedicated, persistent Chrome profile for Wildberries, never the user's everyday browser. Set `WB_TRANSPORT=dom` in the private connector environment. Point `CHROME_SCRAPING_PROFILE` at that profile and `CHROME_CDP_HOST=127.0.0.1` and `CHROME_CDP_PORT` at its local debugging endpoint. Keep that endpoint private. `WB_PROXY` does not configure Chrome; check the [browser route](network.md) separately.
+2. If Wildberries shows a browser check, CAPTCHA or HTTP 498, stop automated attempts. Show the user the storefront in that profile and wait for confirmation that products are visible. Do not treat a refusal as an empty catalog. For HTTP 429, respect the retry window instead.
+3. After confirmation, call `search_marketplace` with `platforms=["wildberries"]` in the same browser profile. Reuse the session in Chrome, not by copying cookies, tokens or request headers into an API client. Browser access does not establish API access. The optional official seller API covers the authenticated seller's own catalog, not general marketplace search.
+4. Check `offers`, `warning` and `rankable`. Label `raw.price_kind=wallet` as a WB Wallet price, not a standard card price; never use it for an unconditional best-price claim.
+
+On 2026-12-28, a read-only RU browser search for `чайник` using `ru-marketplace-mcp` 3.1.2 returned 40 rendered listings after user confirmation. The bridge read the wrapped `result.items` response and returned three offers with links at `limit=3`. This verified DOM search, not the HTTP API.
+
 ## Migration
 
 Previous private profiles are not rewritten. To opt into these bindings, replace old entries with the corresponding new records. The previous Ozon `shop_request`, seller-oriented Yandex Market and Avito presets, hosted Taobao placeholder and ambiguous npm names are no longer shipped. Etsy remains under evaluation. Custom providers still use the [external bridge](external-mcp.md).

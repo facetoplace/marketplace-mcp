@@ -599,6 +599,11 @@ def _search_failure(server: ExternalServer, result: dict) -> dict | None:
     elif code == "challenge_required" or failure.get("requires_user_action"):
         failure["diagnostic"] = "Stop. The provider requires a user check in its own interface."
         failure["requires_user_action"] = True
+    elif status == 498 and server.module == "ru" and server.id == "wildberries":
+        failure["requires_user_action"] = True
+        failure["diagnostic"] = ("Wildberries refused the request. Check the storefront in the dedicated "
+                                 "Chrome profile and complete any browser check there. Retry only after "
+                                 "the user confirms access in that profile.")
     elif status == 403 or code == "permission_denied":
         hint = "Access denied. Stop and check permissions and regional availability."
         if status == 403 and server.module == "ru" and server.id in providers.ru.PROXY_ENV:
@@ -656,6 +661,10 @@ def search_external(server: ExternalServer, query: str, limit: int | None = None
         result = call_tool(server, tool["name"], arguments, timeout=timeout)
     except ExternalMCPError as exc:
         return {"error": str(exc), "offers": []}
+    data = result.get("data")
+    if (server.module == "ru" and server.id == "wildberries" and isinstance(data, dict)
+            and data.keys() == {"result"} and isinstance(data["result"], dict)):
+        result = {**result, "data": data["result"]}
     failure = _search_failure(server, result)
     if failure:
         return failure
