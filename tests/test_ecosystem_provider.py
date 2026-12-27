@@ -38,4 +38,36 @@ def test_ecosystem_search_limits_fields_and_preserves_failures():
     with patch.object(provider.external, "find_server", return_value=None):
         assert provider.search("yandex_market", "game", 1)["status"] == "not_configured"
     with patch.object(provider.server, "search_marketplace", return_value={"results": [{"error": "private"}]}):
-        assert provider.search("funpay", "game", 1) == {"platform": "funpay", "status": "unavailable"}
+        failure = provider.search("funpay", "game", 1)
+        assert failure["status"] == "unavailable" and "private" not in str(failure)
+
+
+def test_all_shipped_markets_have_a_search_route():
+    from marketplace_mcp import registry
+
+    catalog = registry.all_platforms(config_path=provider.external.DEFAULT_CONFIG)
+    assert set(provider.Search.model_json_schema()["properties"]["platform"]["enum"]) == {row["id"] for row in catalog}
+    with patch.object(provider.external, "find_server", return_value=None):
+        for row in catalog:
+            platform = row["id"]
+            if platform not in provider.STOREFRONTS:
+                continue
+            query = "茶叶" if platform == "taobao" else "tea & milk"
+            result = provider.search(**provider.Search(platform=platform, query=query).model_dump())
+            assert result["region"] == row["region"] and result["currency"] == row["currency"]
+            url = urlsplit(result["browser_session_start"]["url"])
+            assert url.scheme == "https" and list(parse_qs(url.query).values()) == [[query]]
+
+
+def test_authorized_ebay_preserves_usd_and_lavka_uses_ru_module():
+    for platform, module, currency in [("ebay", "ebay", "USD"), ("yandex_lavka", "ru", "RUB")]:
+        binding = provider.external.ExternalServer(id=platform, module=module, enabled=True)
+        row = {"price": 12, "currency": currency}
+        with patch.object(provider.external, "find_server", return_value=binding), patch.object(
+            provider.external, "search_external", return_value={"offers": [row]}
+        ) as search:
+            result = provider.search(platform, "tea", 1)
+            search.assert_called_once_with(binding, "tea", 1, timeout=10)
+            offer = result["offers"][0]
+            assert offer["currency"] == currency and offer["price"] == 12
+            assert offer["price_rub"] is None and not offer["rankable"]

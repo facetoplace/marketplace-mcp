@@ -22,6 +22,12 @@
 
 [Документация](docs/README.md) · [Установка на Windows, macOS и Linux](docs/quickstart.md) · [Площадки по регионам](docs/platforms.md) · [Планы](docs/roadmap.md) · [Как добавить площадку](CONTRIBUTING.md)
 
+## Поиск через FaceToPlace Ecosystem MCP
+
+Для поиска без локальной установки подключите MCP-клиент к `https://facetoplace.app/eco` (Streamable HTTP). Вызовите `marketplace_search` с параметрами `{"platform":"yandex_market","query":"чайник","limit":3}`. В Neron Agent инструмент называется `facetoplace_marketplace_search`.
+
+В [каталоге 14 площадок](docs/platforms.md): Россия, Китай, США и международные цифровые товары. Некоторые витрины возвращают ссылку для локального браузера (`desktop_required`), а не товары. [Настройка и примеры](docs/ecosystem.md). Полный набор инструментов доступен при локальной установке по stdio.
+
 ## Установка
 
 ```bash

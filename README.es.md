@@ -30,6 +30,12 @@ o comparar ofertas entre varios.
 
 [Documentación](docs/README.md) · [Instalación en Windows, macOS y Linux](docs/quickstart.md) · [Plataformas por región](docs/platforms.md) · [Planes](docs/roadmap.md) · [Contribuir](CONTRIBUTING.md)
 
+## Búsqueda mediante FaceToPlace Ecosystem MCP
+
+Para buscar sin instalar el servidor local, conecta tu cliente MCP a `https://facetoplace.app/eco` (Streamable HTTP). Llama a `marketplace_search` con `{"platform":"ebay","query":"camera","limit":3}`. En Neron Agent la herramienta se llama `facetoplace_marketplace_search`.
+
+Las [14 plataformas](docs/platforms.md) cubren Rusia, China, Estados Unidos y productos digitales internacionales. Algunas devuelven un enlace para el navegador local (`desktop_required`) en lugar de ofertas. [Configuración y ejemplos](docs/ecosystem.md). Para usar todas las herramientas, instala el servidor stdio local.
+
 ## Instalación
 
 ```bash

@@ -20,6 +20,12 @@ Marketplace MCP 是一个模块化的 [MCP](https://modelcontextprotocol.io) 服
 
 [文档目录](docs/README.md) · [Windows、macOS 和 Linux 安装指南](docs/quickstart.md) · [按地区查看平台](docs/platforms.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
 
+## 通过 FaceToPlace Ecosystem MCP 搜索
+
+无需本地安装即可进行只读搜索。将 MCP 客户端连接到 `https://facetoplace.app/eco`（Streamable HTTP），使用 `{"platform":"taobao","query":"茶叶","limit":3}` 调用 `marketplace_search`。在 Neron Agent 中，工具名为 `facetoplace_marketplace_search`。
+
+[14 个平台](docs/platforms.md)涵盖中国、俄罗斯、美国和全球数字商品市场。部分平台返回本地浏览器搜索链接（`desktop_required`），而非商品列表。[配置与示例](docs/ecosystem.md)。如需全部工具，请按下文安装本地 stdio 服务。
+
 ## 安装
 
 ```bash

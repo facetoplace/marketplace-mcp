@@ -1,9 +1,24 @@
 # Marketplace search for Neron Agent
 
-FaceToPlace Ecosystem exposes one signed, read-only tool, `marketplace_search`.
+Marketplace publishes one signed, read-only tool through FaceToPlace Ecosystem: `marketplace_search`.
 The full stdio MCP, including configuration and external tool management, stays private.
 `public` means an anonymous user may search through the gateway, not that the
 provider accepts unsigned requests. Apply request limits at the gateway.
+
+## Use the hosted service
+
+Add `https://facetoplace.app/eco` as a Streamable HTTP server in your MCP client.
+Public marketplace search requires no account or API key. Do not use `/mcp`: that
+endpoint is for FaceToPlace alone. Discover `marketplace_search` with `tools/list`,
+then send a `tools/call` request with these parameters:
+
+```json
+{"name":"marketplace_search","arguments":{"platform":"yandex_market","query":"чайник","limit":3}}
+```
+
+For `ok`, read `offers`. For `desktop_required`, show `browser_session_start.url`
+or follow the [Neron workflow](#agent-workflow) with permission. The gateway does
+not open a browser or place orders. The local stdio installation is separate.
 
 ## Register the provider
 
@@ -54,12 +69,17 @@ connection, then `call_tool` with arguments such as:
 {"platform":"avito","query":"чайник","limit":3}
 ```
 
-Choose one platform, a query of 3–150 characters and a limit of 1–10 (default 5).
+Choose one platform, a query of 3–150 characters (1–150 for Taobao) and a limit of 1–10 (default 5).
+Use the requested market rather than inferring it from the language. Check the live schema
+and [platform catalog](platforms.md). Keep prices in the original currency: `region` and
+`currency` describe the target market, not shipping eligibility or a conversion rate.
 
-- `plati` and `funpay` search in the cloud. `yandex_market` and `yandex_eda`
+- `plati` and `funpay` search in the cloud (RU/global, RUB). `yandex_market`, `yandex_lavka` and `yandex_eda`
   require the corresponding enabled [RU module](modules.md) on the provider.
   `not_configured` and `unavailable` are not zero matches.
-- `wildberries`, `ozon` and `avito` return `desktop_required`, not offers.
+- `wildberries`, `ozon`, `avito`, `dns`, `apteka`, `aliexpress` and `pyaterochka` (RU/RUB)
+  and `taobao` (CN/CNY, including Tmall) return `desktop_required`, not offers.
+  `ebay` (US/USD) uses the authorized eBay module when enabled, otherwise Desktop.
   The provider cannot launch a browser. Ask the user for permission first.
   If Desktop is unavailable, offer the returned search link instead.
 - Pass the returned `browser_session_start` object to the tool of that name.

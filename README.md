@@ -20,6 +20,12 @@ A modular [MCP](https://modelcontextprotocol.io) server for **searching and comp
 
 [Documentation](docs/README.md) · [Windows, macOS and Linux setup](docs/quickstart.md) · [Platforms by region](docs/platforms.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
+## Hosted search via FaceToPlace Ecosystem MCP
+
+For read-only search without a local installation, connect your MCP client to `https://facetoplace.app/eco` (Streamable HTTP). Call `marketplace_search` with `{"platform":"taobao","query":"茶叶","limit":3}`. Neron Agent discovers it as `facetoplace_marketplace_search`.
+
+The [14 marketplaces](docs/platforms.md) cover Russia, China, the US and global digital goods. Some return a search link for a local browser (`desktop_required`), not listings. [Setup and examples](docs/ecosystem.md). For the full local toolset, install the stdio server below.
+
 ## Install
 
 ```bash
