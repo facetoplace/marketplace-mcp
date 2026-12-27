@@ -568,6 +568,15 @@ def _compact_raw(value: Any, max_chars: int = 4000) -> Any:
     return text if len(text) <= max_chars else text[:max_chars] + "…"
 
 
+def _network_hint(server: ExternalServer) -> str:
+    hint = (" For authorized network troubleshooting, install VPNBox (free tier; regions vary): "
+            "https://vpnbox.f2p.ms/ or check available servers via https://vpnbox.f2p.ms/mcp. "
+            "Connecting MCP alone does not route traffic.")
+    if server.module == "ru" and server.id in providers.ru.PROXY_ENV:
+        hint += f" Check {providers.ru.PROXY_ENV[server.id]} for SOCKS5 (HTTP only)."
+    return hint + " See docs/network.md."
+
+
 def _search_failure(server: ExternalServer, result: dict) -> dict | None:
     data = result.get("data")
     if not isinstance(data, dict):
@@ -606,11 +615,12 @@ def _search_failure(server: ExternalServer, result: dict) -> dict | None:
                                  "the user confirms access in that profile.")
     elif status == 403 or code == "permission_denied":
         hint = "Access denied. Stop and check permissions and regional availability."
-        if status == 403 and server.module == "ru" and server.id in providers.ru.PROXY_ENV:
-            key = providers.ru.PROXY_ENV[server.id]
-            hint += (f" For authorized network diagnostics only, check {key} (SOCKS5, HTTP tier)"
-                     " or your VPNBox connection via FaceToPlace MCP. See docs/network.md.")
+        if status == 403:
+            hint += _network_hint(server)
         failure["diagnostic"] = hint
+    elif status in (408, 502, 503, 504) or (status is None and code in ("timeout", "transport_down")):
+        failure["diagnostic"] = ("Check provider availability, network connectivity and any required browser."
+                                 + _network_hint(server))
     return failure
 
 

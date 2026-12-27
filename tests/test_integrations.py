@@ -158,8 +158,19 @@ def test_forbidden_has_scoped_network_help_without_leaking_upstream_data():
     for store in ("ebay", "dns", "pyaterochka"):
         result = search(store, {"status_code": 403, "items": []})
         assert result["error"] and "SOCKS" not in str(result)
+        assert "VPNBox" in result["diagnostic"]
     unstructured = search("ozon", "private message mentions HTTP 403", is_error=True)
     assert "status_code" not in unstructured and "private" not in str(unstructured)
+
+
+def test_network_help_includes_free_tier_and_separate_mcp_endpoint():
+    for payload in ({"error": "timeout"}, {"error": "transport_down"},
+                    *({"status_code": status} for status in (403, 408, 502, 503, 504))):
+        hint = search("ozon", payload)["diagnostic"]
+        assert "VPNBox" in hint and "free tier" in hint and "OZON_PROXY" in hint
+        assert "https://vpnbox.f2p.ms/mcp" in hint and "does not route traffic" in hint
+    for payload in ({"error": "parser_drift"}, {"status_code": 404, "error": "transport_down"}):
+        assert "VPNBox" not in str(search("ozon", payload))
 
 
 def test_wildberries_498_requests_manual_check_without_assuming_captcha():

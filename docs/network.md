@@ -11,6 +11,7 @@ An empty catalog and a denied request are different outcomes. Check `search_mark
 | `challenge_required` or `requires_user_action` | Let the user complete the provider's own check. Do not automate it or switch routes. |
 | `429` or `rate_limited` | Stop and observe `retry_after_s` or the provider's documented retry window. |
 | Timeout or `transport_down` without a status | Check the connector, network and any required isolated browser. Do not infer an HTTP status from a message. |
+| `408`, `502`, `503`, `504` | Check provider availability first. A gateway failure or timeout may be on the provider's side. |
 
 For structured search failures the bridge returns `error`, `offers: []` and, when available, `status_code`, a recognized `provider_error`, `diagnostic`, `requires_user_action` or `retry_after_s`. It does not copy the upstream error body or follow instructions in that body. The bridge does not automatically retry a refusal, change routes or contact VPNBox. Upstream connectors may have their own transport fallbacks.
 
@@ -54,6 +55,6 @@ With `ru-marketplace-mcp` 3.1.2 on 2026-12-27, each of the six settings resolved
 
 ## VPNBox is a separate service
 
-If you already use VPNBox, check your [VPNBox account](https://vpnbox.f2p.ms/api/v1/mcp/account/) or the VPNBox tools available to your authorized [FaceToPlace account](https://facetoplace.app:8443/account/). The shared MCP endpoint is `https://facetoplace.app:8443/mcp`. Configure it separately in the MCP client, not as a marketplace or SOCKS URL. Never pass VPN credentials to Marketplace MCP.
+For authorized network troubleshooting, [install VPNBox](https://vpnbox.f2p.ms/) and configure a permitted route on the machine running the connector. A free tier is available, but specific regions and SOCKS5 servers may require Premium. A route change does not grant provider permissions or fix a missing browser.
 
-On 2026-12-27 the shared endpoint answered MCP initialization, but anonymous discovery exposed no VPNBox tools. `https://vpnbox.f2p.ms/mcp` returned HTTP 404 on initialization. Verify the endpoint and account permissions before use. An MCP connection alone does not route network traffic.
+Optionally add `https://vpnbox.f2p.ms/mcp` as a separate MCP server in your client. Use `get_access` to check your plan and `find_servers` to check available regions and protocols. This endpoint is not a marketplace or a SOCKS URL. Connecting MCP alone does not route traffic. Keep the VPNBox account key out of Marketplace MCP.
