@@ -5,6 +5,7 @@
 | Task | Guide |
 | --- | --- |
 | Install, run or test the server | [Quick start](quickstart.md) |
+| Connect read-only search to Neron Agent | [FaceToPlace Ecosystem and Neron Desktop](ecosystem.md) |
 | Check which marketplaces work out of the box | [Platform catalog by region](platforms.md) |
 | Review project decisions and missing sources | [Compatibility matrix](integrations.md) · [Open registry](integrations.csv) |
 | Evaluate a provider or nominate a design worth adopting | [Selection criteria](selection.md) · [Hall of Fame](hall-of-fame.md) |
