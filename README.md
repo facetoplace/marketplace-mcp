@@ -1,5 +1,7 @@
 # Marketplace MCP
 
+**English** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
+
 A modular [MCP](https://modelcontextprotocol.io) server for **searching and comparing offers across marketplaces** through a single tool surface.
 
 **plati.market** and **FunPay** are built in. [Optional modules](docs/modules.md) add search bindings for Ozon, eBay and ten other storefronts. They are disabled by default. Tool discovery is not a guarantee of live coverage.
@@ -8,12 +10,10 @@ A modular [MCP](https://modelcontextprotocol.io) server for **searching and comp
 
 [How we select integrations](docs/selection.md) · [Hall of Fame](docs/hall-of-fame.md)
 
-- Language: **English** · [Русский](README.ru.md) · [Español](README.es.md)
-
 ## Why
 
 - **One entry point.** The agent calls the same tools; platform differences stay behind adapters.
-- **One best source per platform.** Prefer the official buyer/partner API, then a seller API, then a battle-tested scraper.
+- **Buyer-first sources.** Prefer a supported buyer or partner API. Seller inventory alone is not a public catalog.
 - **Described for agents.** Every platform exposes machine-readable metadata (access type, auth, limits, capabilities) via `list_platforms` / `platform_info`.
 - **Comparison across platforms.** Search and rank offers from several marketplaces in one normalized model.
 - **Read-only by default.** No writes, no publishing; respect `robots.txt`, rate limits and licenses. Secrets never live in the repo.
@@ -65,7 +65,7 @@ When the server is not connected to a client, use the runner script (it starts t
 | `search_plati(query, max_pages=2, months=None, enrich=25, nearest=False)` | Search on plati.market via the public `search.ashx`. Duplicates are removed by `id`. With `months` it returns the price for that term (see "Subscription terms"). |
 | `plati_period_offers(query, months=12, max_pages=1, enrich=25, nearest=False)` | plati prices for a specific subscription term (1/3/6/12/24 months), cheapest first. |
 | `search_funpay(query, max_categories=3, limit=50, contains=None, months=None, sort="price")` | Searches FunPay sections by game name, then fetches section lots. `months` keeps only lots with that term; `sort` is `price`/`price_desc`. |
-| `compare_offers(query, limit=10, max_pages=2, max_categories=3, months=None, exclude_noise=True)` | Merges both platforms and returns the best by score. `exclude_noise` drops boost/服务 listings; `months` keeps the required term. |
+| `compare_offers(query, limit=10, max_pages=2, max_categories=3, months=None, exclude_noise=True)` | Ranks offers from both platforms. `exclude_noise` filters out boosts and services; `months` keeps the required term. |
 | `funpay_lot_details(offer_id, reviews_limit=25)` | FunPay lot details: **lot name (`title`)**, subscription type, card fields, full description and seller reviews (first page). Returns `guarantee` / `guarantee_title` and flags `guarantee_mismatch` when title and description disagree. |
 | `plati_lot_details(item_id, reviews_limit=10, reviews_page=1)` | plati item details: description, price, sales, seller and reviews. Plus `price_rub`, `periods`, `option_groups` / `price_variants` (all nested options with final price), `price_min_rub` / `price_max_rub`. Beware: the catalog shows "from", the real variant price is higher — see `price_warning`. |
 | `plati_lot_options(item_id)` | Only the nested options of a plati item: each group and variant with the final `price_rub` and the `modify` surcharge (e.g. "+18 USD"). |
@@ -81,8 +81,8 @@ When the server is not connected to a client, use the runner script (it starts t
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | Gold/currency of a specific server in one call: picks the category and finds the server. |
 | `list_platforms(include_external=True)` | List platforms: built-in (plati, funpay) **and external MCPs** — with access, currency, status and source. |
 | `platform_info(platform)` | Full platform description for the agent: access, auth, limits, capabilities, source. |
-| `search_marketplace(query, platforms=[...], limit=20)` | Unified search across several platforms, including external MCPs. |
-| `compare_marketplace(query, platforms=[...], limit=10)` | Unified comparison and ranking across several platforms. |
+| `search_marketplace(query, platforms=None, limit=20)` | Search the built-in platforms by default. Pass platform IDs to include enabled external MCPs. |
+| `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | Compare and rank offers across the selected platforms. |
 | `external_servers(check=False)` | External MCPs from `config/external_servers.json`; `check=True` connects and shows their tools. |
 | `external_tools(server_id)` | Tools of one external MCP (`tools/list`). |
 
@@ -103,6 +103,8 @@ Install the [optional modules](docs/modules.md) and enable selected profiles in 
 ```
 
 Use a private profile for trusted providers. See [external MCP configuration](docs/external-mcp.md) for a local demo and optional administrative tools. Provider permissions determine what an upstream tool can do.
+
+**HTTP 403 is not an empty catalog.** Check permissions and regional availability before retrying. See [provider errors, per-store SOCKS5 settings and VPNBox](docs/network.md). The bridge never switches routes automatically.
 
 ## Categories and section lots
 

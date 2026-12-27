@@ -1,5 +1,7 @@
 # Marketplace MCP
 
+[English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · **Español**
+
 Servidor [MCP](https://modelcontextprotocol.io) modular para **buscar y comparar ofertas entre
 marketplaces** a través de una única superficie de herramientas.
 
@@ -10,8 +12,6 @@ Market, Taobao, eBay, …). La capa común oculta las diferencias entre APIs, sc
 autenticación, divisas y formatos de lotes, de modo que un agente puede buscar en un marketplace
 o comparar ofertas entre varios.
 
-- Idioma: **Español** · [English](README.md) · [Русский](README.ru.md)
-
 [Matriz de compatibilidad](docs/integrations.md) · [Registro de decisiones](docs/integrations.csv) · [Proponer una fuente](.github/ISSUE_TEMPLATE/integration.md)
 
 [Criterios de selección](docs/selection.md) · [Salón de la fama](docs/hall-of-fame.md)
@@ -20,8 +20,7 @@ o comparar ofertas entre varios.
 
 - **Un único punto de entrada.** El agente llama a las mismas herramientas; las diferencias de
   plataforma quedan detrás de los adaptadores.
-- **Una mejor fuente por plataforma.** Primero la API oficial de comprador/socio, luego la API de
-  vendedor, luego un scraper probado.
+- **Fuentes para compradores.** Preferimos una API para compradores o socios. El inventario de un vendedor no sustituye a un catálogo público.
 - **Descrito para agentes.** Cada plataforma expone metadatos legibles por máquina (tipo de
   acceso, autenticación, límites, capacidades) vía `list_platforms` / `platform_info`.
 - **Comparación entre plataformas.** Búsqueda y ranking de ofertas de varios marketplaces en un
@@ -93,8 +92,8 @@ stdio e imprime el resultado JSON):
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | Oro/moneda de un servidor concreto en una llamada: elige la categoría y encuentra el servidor. |
 | `list_platforms(include_external=True)` | Lista de plataformas: integradas (plati, funpay) **y MCP externos** — con acceso, divisa, estado y fuente. |
 | `platform_info(platform)` | Descripción completa de la plataforma para el agente: acceso, autenticación, límites, capacidades, fuente. |
-| `search_marketplace(query, platforms=[...], limit=20)` | Búsqueda unificada en varias plataformas, incluidos MCP externos. |
-| `compare_marketplace(query, platforms=[...], limit=10)` | Comparación y ranking unificados en varias plataformas. |
+| `search_marketplace(query, platforms=None, limit=20)` | Busca en las plataformas integradas por defecto. Indica los identificadores para incluir MCP externos habilitados. |
+| `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | Compara y clasifica las ofertas de las plataformas seleccionadas. |
 | `external_servers(check=False)` | MCP externos de `config/external_servers.json`; `check=True` conecta y muestra sus herramientas. |
 | `external_tools(server_id)` | Herramientas de un MCP externo (`tools/list`). |
 
@@ -115,6 +114,8 @@ Los [módulos opcionales](docs/modules.md) ofrecen 12 perfiles de búsqueda, inc
 ```
 
 Configura los proveedores de confianza en un perfil privado. Consulta el [ejemplo y las herramientas administrativas](docs/external-mcp.md). Los permisos del proveedor determinan las operaciones disponibles.
+
+**HTTP 403 no significa que el catálogo esté vacío.** Comprueba los permisos y la disponibilidad regional. Consulta la [guía de errores, SOCKS5 por tienda y VPNBox](docs/network.md). El servidor no cambia de ruta automáticamente.
 
 ## Categorías y lotes de sección
 
