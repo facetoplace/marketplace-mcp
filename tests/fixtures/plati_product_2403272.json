@@ -1,0 +1,357 @@
+{
+  "retval": 0,
+  "retdesc": "",
+  "product": {
+    "id": 2403272,
+    "id_prev": 0,
+    "id_next": 0,
+    "name": "Steam Games Pack Global",
+    "price": 0.72,
+    "currency": "USD",
+    "url": "",
+    "card_url": "https://plati.market/itm/2403272",
+    "info": "<delivery> 🧩При покупке одной единицы товара 10 STEAM GAMES PACK вы получаете сразу 10 Steam ключей🧩<br />✅Все ключи без региональных ограничений и подписаны  </delivery><br />🟢Точный список игр в 10 STEAM GAMES PACK 🟢<br /><br />1   Devil Worm  <br />2   Horror Golf   <br />3   Horror Runner  <br />4   Only Down Not Up!  <br />5   Orlando Zombie Truck   <br />6   Pirate Guy 2 New Land  <br />7   Sad Virus Dungeon  <br />8   Tiny Wizard Tavern  <br />9   Valkeala Adventure  <br />10   Worm In Winter  <br /><br /><delivery> 💎При покупке одной единицы товара 20 STEAM GAMES PACK вы получаете 20 Steam ключей💎<br />↪️Все ключи без региональных ограничений и подписаны </delivery><br />⏺️Точный список игр в 20 STEAM GAMES PACK⏺️<br /><br />1 ) Alien Applicant <br />2 ) Apocalypse Intern <br />3 ) Bathyscaphe <br />4 ) Boris &amp; the Second Sun <br />5 ) Don’t Hit Anyone <br />6 ) Horror Golf <br />7 ) Horror Runner <br />8 ) INKBLOT <br />9 ) Last Delivery <br />10 ) LITTLE SEED <br />11 ) Little Spring <br />12 ) Orlando Zombie Truck <br />13 ) PHOBOS Rescue <br />14 ) Pigeon Advocate <br />15 ) Pirate Guy 2 New Land <br />16 ) Sad Virus Dungeon <br />17 ) Sad Virus Egypt <br />18 ) The Last Hearth <br />19 ) Valkeala Adventure <br />20 ) Worm In Winter <br /><br /><br /><br /><delivery> 🎮При покупке одной единицы товара 30 STEAM GAMES PACK вы получаете 30 Steam ключей 🎮 <br />☑️Все ключи без региональных ограничений и подписаны</delivery><br />⚠️🟥 У всех игр в паке нет активной страницы в Steam, но они будут доступны после активации ключа в вашей библиотеке.⚠️🟥<br /><br />🟣Точный список игр в 30 STEAM GAMES PACK 🟣<br /><br />1 ) Beach Pong <br />2 ) Beyond the Wall <br />3 ) Chess Puzzles <br />4 ) Daytona Racing <br />5 ) Deconstructor <br />6 ) Dr. Pills <br />7 ) Dragon Hunter <br />8 ) Fairy Escape <br />9 ) Fairy Tower Defense <br />10 ) Feeding The Monster <br />11 ) Find this! <br />12 ) Fluffy Friends 2 <br />13 ) Inca Blocks <br />14 ) Inca Marbles <br />15 ) Memory Trainer <br />16 ) My Coloring Book Animals <br />17 ) My Coloring Book Professions <br />18 ) My Coloring Book Transport <br />19 ) My Coloring Book — Food and Beverage <br />20 ) My Little Worms <br />21 ) Nimble Fish <br />22 ) Pixel Traffic Circle Rush <br />23 ) Pixel Traffic Risky Bridge <br />24 ) Poker Tower Defense <br />25 ) Starting the Game <br />26 ) Swamp Jump <br />27 ) Temple Escape <br />28 ) Unblock The Parking <br />29 ) Volcanic Blocks <br />30 ) Wonderland Trails <br />",
+    "add_info": "",
+    "release_date": "",
+    "agency_fee": 10.00,
+    "agency_sum": 0.07,
+    "agency_id": 0,
+    "collection": "pins",
+    "propertygood": 2,
+    "is_available": 1,
+    "show_rest": 0,
+    "num_in_lock": 0,
+    "owner": 1,
+    "section_id": 20887,
+    "pwyw": 0,
+    "label": "",
+    "no_cart": 0,
+    "prices": {
+      "initial": {
+        "RUB": 60.00,
+        "USD": 0.72,
+        "EUR": 0.67,
+        "UAH": 37.72,
+        "mBTC": 0.02,
+        "mLTC": 21.80
+      },
+      "default": {
+        "RUB": 60.00,
+        "USD": 0.72,
+        "EUR": 0.67,
+        "UAH": 37.72,
+        "mBTC": 0.12,
+        "mLTC": 22.10
+      }
+    },
+    "payment_methods": [
+      {
+        "name": "PayPalych",
+        "code": "palych",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "GRN",
+            "price": 60.00
+          }
+        ]
+      },
+      {
+        "name": "СБП",
+        "code": "sbp",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "ATM",
+            "price": 67.05,
+            "limit": {
+              "min": 100.00,
+              "max": 24500.00,
+              "currency": "RUB"
+            }
+          }
+        ]
+      },
+      {
+        "name": "KASSA",
+        "code": "freekassa",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "FKA",
+            "price": 67.50
+          }
+        ]
+      },
+      {
+        "name": "SberPay",
+        "code": "sber-bank",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "SMS",
+            "price": 73.50,
+            "limit": {
+              "min": 1.00,
+              "max": 500000.00,
+              "currency": "RUB"
+            }
+          }
+        ]
+      },
+      {
+        "name": "WebMoney",
+        "code": "webmoney",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "WMZ",
+            "code": "WMZ",
+            "price": 0.94
+          },
+          {
+            "currency": "mBTC",
+            "code": "WMX",
+            "price": 0.02
+          },
+          {
+            "currency": "mLTC",
+            "code": "WML",
+            "price": 21.80
+          },
+          {
+            "currency": "WMT",
+            "code": "WMT",
+            "price": 0.72
+          }
+        ]
+      },
+      {
+        "name": "Bitcoin",
+        "code": "bitcoin",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "mBTC",
+            "code": "BTC",
+            "price": 0.12
+          }
+        ]
+      },
+      {
+        "name": "Litecoin",
+        "code": "litecoin",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "mLTC",
+            "code": "LTC",
+            "price": 22.10
+          }
+        ]
+      },
+      {
+        "name": "Ethereum",
+        "code": "ethereum",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "ETH",
+            "code": "GMH",
+            "price": 0.54
+          }
+        ]
+      },
+      {
+        "name": "Digiseller",
+        "code": "digiseller",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "WMR",
+            "code": "PRR",
+            "price": 78.00,
+            "limit": {
+              "max": 30000.00,
+              "currency": "RUB"
+            }
+          },
+          {
+            "currency": "WMZ",
+            "code": "PRZ",
+            "price": 0.94,
+            "limit": {
+              "max": 300.00
+            }
+          },
+          {
+            "currency": "mLTC",
+            "code": "PRL",
+            "price": 21.80,
+            "limit": {
+              "max": 7.30
+            }
+          },
+          {
+            "currency": "mBTC",
+            "code": "PRX",
+            "price": 0.02,
+            "limit": {
+              "max": 0.03
+            }
+          }
+        ]
+      },
+      {
+        "name": "Карта",
+        "code": "credit-card",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "CL1",
+            "price": 67.71,
+            "limit": {
+              "min": 10.00,
+              "max": 24500.00,
+              "currency": "RUB"
+            }
+          }
+        ]
+      },
+      {
+        "name": "чек PAYMER (WM-карта)",
+        "code": "wm-card",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "PPR",
+            "price": 60.00
+          },
+          {
+            "currency": "USD",
+            "code": "PPZ",
+            "price": 0.94
+          }
+        ]
+      },
+      {
+        "name": "Подарочная карта",
+        "code": "gift-card",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "GCR",
+            "price": 60.00
+          },
+          {
+            "currency": "USD",
+            "code": "GCZ",
+            "price": 0.94
+          },
+          {
+            "currency": "mBTC",
+            "code": "GCX",
+            "price": 0.02
+          }
+        ]
+      },
+      {
+        "name": "Терминалы",
+        "code": "terminals",
+        "hide": 0,
+        "currencies": [
+          {
+            "currency": "RUB",
+            "code": "RUB",
+            "price": 60.00
+          }
+        ]
+      }
+    ],
+    "preview_imgs": [
+      {
+        "id": 10438051,
+        "url": "https://digiseller.mycdn.ink/imgwebp.ashx?idp=10438051",
+        "width": 460,
+        "height": 460
+      }
+    ],
+    "type_good": 1,
+    "type": "text",
+    "text": {
+      "date": "14.11.2026 20:37:29",
+      "size": null
+    },
+    "category_id": 0,
+    "breadcrumbs": [],
+    "options": [
+      {
+        "id": 5176050,
+        "name": "option_radio_5176050",
+        "label": "STEAM GAMES PACK",
+        "comment": "Количество ключей в паке игр. <br />ВНИМАНИЕ:  У всех игр в 30 STEAM GAMES PACK нет активной страницы в Steam, но они будут доступны после активации ключа в вашей библиотеке.",
+        "type": "radio",
+        "separate_content": 1,
+        "required": 1,
+        "modifier_visible": 0,
+        "variants": [
+          {
+            "value": 20933854,
+            "text": "10 STEAM GAMES PACK",
+            "default": 1,
+            "modify": "",
+            "modify_value": 0.0,
+            "modify_value_default": 0.0,
+            "modify_type": "",
+            "visible": 1,
+            "is_available": 1
+          },
+          {
+            "value": 27996691,
+            "text": "20 STEAM GAMES PACK",
+            "default": 0,
+            "modify": "+60 RUB",
+            "modify_value": 60.00,
+            "modify_value_default": 60.00,
+            "modify_type": "RUB",
+            "visible": 1,
+            "is_available": 1
+          },
+          {
+            "value": 40436331,
+            "text": "30 STEAM GAMES PACK",
+            "default": 0,
+            "modify": "+40 RUB",
+            "modify_value": 40.00,
+            "modify_value_default": 40.00,
+            "modify_type": "RUB",
+            "visible": 1,
+            "is_available": 1
+          }
+        ]
+      }
+    ],
+    "options_check": 0,
+    "statistics": {
+      "sales": 667198,
+      "sales_hidden": 0,
+      "refunds": 4,
+      "refunds_hidden": 0,
+      "good_reviews": 737,
+      "good_reviews_hidden": 0,
+      "bad_reviews": 19,
+      "bad_reviews_hidden": 0
+    },
+    "seller": {
+      "id": 712466,
+      "name": "MarketDeals"
+    }
+  }
+}

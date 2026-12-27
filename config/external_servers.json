@@ -1,0 +1,17 @@
+{
+  "_readme": "Opt in via a private profile. See docs/modules.md. These are search bindings, not guarantees of live availability.",
+  "servers": [
+    {"id":"ozon", "title":"Ozon", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Catalog search. Browser access may be required."},
+    {"id":"wildberries", "title":"Wildberries", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Prices depend on destination."},
+    {"id":"yandex_market", "title":"Яндекс Маркет", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Retail catalog, not seller inventory."},
+    {"id":"avito", "title":"Avito", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Classifieds. Default location depends on provider settings."},
+    {"id":"yandex_lavka", "title":"Яндекс Лавка", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Grocery catalog, not an address-specific quote."},
+    {"id":"pyaterochka", "title":"Пятёрочка", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Grocery catalog. Requires a separate browser session."},
+    {"id":"yandex_eda", "title":"Яндекс Еда", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Moscow grocery listings only, not restaurant menus."},
+    {"id":"dns", "title":"DNS", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Electronics. Requires a separate browser session."},
+    {"id":"apteka", "title":"Apteka.ru", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"Catalog only. Starting prices are not final quotes."},
+    {"id":"taobao", "title":"Taobao / Tmall", "module":"ru", "enabled":false, "region":"CN", "currency":"CNY", "notes":"Requires a separate browser session. No RUB conversion."},
+    {"id":"aliexpress", "title":"AliExpress", "module":"ru", "enabled":false, "region":"RU", "currency":"RUB", "notes":"RUB storefront. Requires a separate browser session."},
+    {"id":"ebay", "title":"eBay US", "module":"ebay", "enabled":false, "region":"US", "currency":"USD", "notes":"Browse API. Requires a configured eBay application. No RUB conversion."}
+  ]
+}

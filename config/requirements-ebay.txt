@@ -1,0 +1,2 @@
+mcp>=1.2,<2
+ebay-mcp @ git+https://github.com/cunicopia-dev/ebay-mcp.git@e2a455626c2e149b9e21b588e193a35860a4e9d4

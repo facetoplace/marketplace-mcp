@@ -1,0 +1,130 @@
+import csv
+import json
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+from marketplace_mcp import external, providers, server
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def profiles():
+    return {entry.id: entry for entry in external.load_servers(external.DEFAULT_CONFIG)}
+
+
+def search(platform, payload, limit=5):
+    profile = profiles()[platform]
+    profile.enabled = True
+    props = {"query": {"type": "string"}}
+    if platform in ("ebay", "pyaterochka", "yandex_lavka"):
+        props["limit"] = {"type": "integer"}
+    tool = {"name": profile.roles["search"], "inputSchema": {"properties": props, "required": ["query"]}}
+    with patch.object(external, "list_tools", return_value=[tool]), patch.object(
+        external, "call_tool", return_value={"data": payload, "is_error": False}
+    ):
+        return external.search_external(profile, "test + товар", limit)
+
+
+def test_decision_register_matches_installed_bindings():
+    sources = set()
+    integrated = set()
+    with (ROOT / "docs/integrations.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            assert None not in row and None not in row.values(), row
+            assert all(row[key].strip() for key in ("markets", "direction", "project", "rationale")), row
+            source = row["source"].lower().rstrip("/").removesuffix(".git")
+            assert source.startswith("https://") and source not in sources, row
+            sources.add(source)
+            assert row["verdict"] in {"pending", "candidate", "reference", "deferred", "declined", "integrated"}, row
+            assert row["evidence"] in {"unreviewed", "metadata", "readme", "discovery", "fixture", "live"}, row
+            checked = date.fromisoformat(row["checked_on"])
+            pending = row["verdict"] == "pending"
+            assert pending == (row["evidence"] == "unreviewed") == (not row["reviewed_on"]), row
+            if not pending:
+                assert date.fromisoformat(row["reviewed_on"]) <= checked, row
+            assert bool(row["modules"]) == (row["verdict"] == "integrated"), row
+            if row["modules"]:
+                assert row["evidence"] in {"discovery", "fixture", "live"}, row
+                integrated.update(row["modules"].split(";"))
+    assert integrated == set(profiles()) | {"funpay"}
+
+
+def test_optional_bindings_are_explicit_disabled_and_roundtrip():
+    entries = profiles()
+    assert len(entries) == len(json.loads(external.DEFAULT_CONFIG.read_text(encoding="utf-8"))["servers"])
+    assert set(entries) == {key for module in providers.MODULES.values() for key in module.SEARCH}
+    for profile in entries.values():
+        assert not profile.enabled and profile.roles.keys() == {"search"}
+        assert Path(profile.command).is_absolute()
+        assert external._coerce_server(profile.to_dict()) == profile
+        assert not external._coerce_server({"id": profile.id, "module": profile.module, "enabled": "false"}).enabled
+        with patch.object(external, "list_tools") as discovery:
+            assert "error" in external.search_external(profile, "example")
+            discovery.assert_not_called()
+
+
+def test_mapped_search_never_guesses_another_operation():
+    profile = profiles()["ozon"]
+    profile.enabled = True
+    for name in ("search_orders", "ozon_search"):
+        with patch.object(external, "list_tools", return_value=[{"name": name, "inputSchema": {}}]), \
+             patch.object(external, "call_tool") as call:
+            assert "error" in external.search_external(profile, "example")
+            call.assert_not_called()
+
+
+def test_ebay_browse_amount_is_not_rubles():
+    result = search("ebay", {"items": [{"itemId": "v1|42|0", "title": "Example", "price": "25.99",
+                                        "currency": "USD", "seller": {"username": "test-shop"},
+                                        "itemWebUrl": "https://example.org/item"}]}, limit=90)
+    assert result["arguments"] == {"query": "test + товар", "limit": 50}
+    offer = result["offers"][0]
+    assert offer["id"] == "v1|42|0" and offer["seller"] == "test-shop"
+    assert offer["url"] == "https://example.org/item" and offer["price"] == 25.99
+    assert offer["price_rub"] is None and not offer["rankable"]
+
+
+def test_store_search_fields_and_currency():
+    cases = {
+        "ozon": ({"sku": 71, "price": 199, "price_original": 220}, 71, 199),
+        "wildberries": ({"nm_id": 13, "name": "Test", "price_rub": 77}, 13, 77),
+        "yandex_market": ({"product_id": 3, "price_rub": 33, "price_with_plus": 1}, 3, 33),
+        "avito": ({"item_id": "7", "price_rub": 30}, "7", 30),
+        "yandex_lavka": ({"product_id": "milk", "price_rub": 120, "first_order_price_rub": 2}, "milk", 120),
+        "pyaterochka": ({"product_id": "juice", "price_rub": 99, "card_price_rub": 89}, "juice", 99),
+        "yandex_eda": ({"product_id": "1", "card_handle": "store:1", "price_rub": 50}, "store:1", 50),
+        "dns": ({"product_id": 2, "price_rub": 499}, 2, 499),
+        "apteka": ({"product_id": 8, "price_rub": 49}, 8, 49),
+        "aliexpress": ({"item_id": 6, "price_rub": 150}, 6, 150),
+        "taobao": ({"item_id": "cn", "price_cny": 22, "shop_name": "Shop"}, "cn", 22),
+    }
+    for platform, (row, identifier, price) in cases.items():
+        offer = search(platform, {"items": [row]})["offers"][0]
+        assert offer["id"] == identifier and offer["price"] == price, platform
+        assert offer["price_rub"] == (None if platform == "taobao" else price), platform
+
+
+def test_conditional_unavailable_and_unhealthy_offers_do_not_rank():
+    for field in ({"price_kind": "card"}, {"price_kind": "wallet"}, {"in_stock": False},
+                  {"is_from_price": True}, {"availability": "reserved"}, {"is_available": False}):
+        result = search("ozon", {"items": [{"sku": 9, "price": 99, **field}]})
+        assert result["count"] == 1 and server._external_to_model("ozon", result["offers"]) == []
+    result = search("ozon", {"items": [{"sku": 8, "price": 99}], "_meta": {"healthy": False}})
+    assert result["warning"] and not result["offers"][0]["rankable"]
+
+
+def test_provider_errors_are_not_empty_catalogs():
+    for payload in ("Error: private diagnostic", {"status": "error"}, {"items": [3]}, {"unexpected": []}):
+        result = search("ebay", payload)
+        assert result["error"] and not result["offers"] and "private diagnostic" not in str(result)
+    assert search("wildberries", {"status": "no_results"})["count"] == 0
+    assert search("ozon", {"items": []})["count"] == 0
+
+
+def test_store_limit_and_inactive_listings():
+    schema = {"properties": {"query": {"type": "string"}, "limit": {"maximum": 25}}}
+    assert providers.search_arguments("ru", "apteka", schema, "test", 40)["limit"] == 25
+    schema["properties"]["include_inactive"] = {"type": "boolean"}
+    assert providers.search_arguments("ru", "avito", schema, "test", 2)["include_inactive"] is False

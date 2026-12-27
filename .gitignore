@@ -1,0 +1,26 @@
+# Project map: README.md -> docs/README.md; MCP entry: src/marketplace_mcp/server.py
+# Offline tests: python tests/run_tests.py. Keep local archives out of commits.
+/.local/
+/.env
+/.env.*
+!/.env.example
+/*.json
+/PROJECT.md
+/config/*.local.json
+*.pem
+*.key
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+.cache/
+*.sqlite
+*.sqlite3
+.pytest_cache/
+.fplib/
+.tool-output/
+.deps/

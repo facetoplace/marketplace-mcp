@@ -1,0 +1,17 @@
+# Marketplace MCP documentation
+
+[English](../README.md) · [Русский](../README.ru.md) · [Español](../README.es.md)
+
+| Task | Guide |
+| --- | --- |
+| Install, run or test the server | [Quick start](quickstart.md) |
+| Check which marketplaces work out of the box | [Platform catalog by region](platforms.md) |
+| Review project decisions and missing sources | [Compatibility matrix](integrations.md) · [Open registry](integrations.csv) |
+| Install optional store and eBay modules | [Search modules](modules.md) |
+| Connect a provider without modifying Python | [External MCP configuration](external-mcp.md) |
+| Understand the search and ranking paths | [Architecture](architecture.md) |
+| Add a provider or country | [Contributing](../CONTRIBUTING.md) |
+| Pick a grocery or convenience-store integration | [Open community targets](roadmap.md#community-targets) |
+| See what is planned, not yet supported | [Roadmap](roadmap.md) |
+
+The [tool reference](../README.md#tools) includes examples for the built-in marketplaces. For the exact input schema of an installed version, use MCP `tools/list`.

@@ -1,0 +1,26 @@
+# Contributing to Marketplace MCP
+
+Start with the [quick start](docs/quickstart.md) and [current platform catalog](docs/platforms.md). A provider must be useful to a buyer: seller inventory access alone does not demonstrate buyer search.
+
+## Pick a community target
+
+Choose a [chain and country](docs/roadmap.md#community-targets) or propose a new pair. Search existing issues for the chain ID and country first. If someone is already working on it, offer a specific contribution there. Otherwise open a **Provider contribution** issue, for example `[JP] familymart: regional product fixtures`.
+
+One small contribution is enough: document a permitted buyer data source and its limits, translate product fields, add a synthetic example with expected output, or implement read-only search. Include the country and scope in your PR and link the issue. If access is blocked or requires a partnership, document that constraint rather than bypassing it.
+
+## Propose a provider
+
+Check the [open registry and decision criteria](docs/integrations.md) for prior reviews. Use the **Integration source or re-review** issue template to propose a reference, report a missing repository or explain why a previous decision should change. A reference does not need a working adapter. Add new unreviewed sources as `pending` in [integrations.csv](docs/integrations.csv).
+
+Include the platform ID, countries, categories, currency, supported operations, authorization requirements, upstream documentation and rate limits. Explain whether the data describes a listing, a variant, a final quote or an estimate. Prefer a supported buyer API. Respect the provider's access rules, licenses and rate limits.
+
+- **Existing MCP:** follow the [external guide](docs/external-mcp.md). Submit a disabled, credential-free template with explicit search mapping. State separately whether discovery, search and details have been tested.
+- **Native adapter:** isolate the provider client and parsing in `src/marketplace_mcp/`. Add metadata in `registry.py` and wire search and comparison in `server.py`. Keep site-specific parsing out of the ranking code.
+- **New market:** reuse an existing provider where possible. Put proposals in the [roadmap](docs/roadmap.md). Update [the catalog](docs/platforms.md) only when a template or adapter ships, including its status and regional limits.
+
+## Before submitting
+
+1. Add `test_*` functions to `tests/test_*.py`. Use synthetic or sanitized fixtures; include empty results, failure cases and prices with currency. No live account should be needed.
+2. Run `python tests/run_tests.py` and `python scripts/mcp_call.py --list` using the project environment.
+3. Update the relevant guide and translated tool references. Mark unimplemented work as planned.
+4. Check `git diff --cached --check` and `git diff --cached --name-only`. Never include private profiles, chat exports, access tokens, cookies, personal addresses or raw account data.
