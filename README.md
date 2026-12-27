@@ -6,6 +6,8 @@ A modular [MCP](https://modelcontextprotocol.io) server for **searching and comp
 
 [Compatibility matrix](docs/integrations.md) · [Open integration registry](docs/integrations.csv) · [Suggest a source](.github/ISSUE_TEMPLATE/integration.md)
 
+[How we select integrations](docs/selection.md) · [Hall of Fame](docs/hall-of-fame.md)
+
 - Language: **English** · [Русский](README.ru.md) · [Español](README.es.md)
 
 ## Why

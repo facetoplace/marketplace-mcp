@@ -10,7 +10,7 @@ One small contribution is enough: document a permitted buyer data source and its
 
 ## Propose a provider
 
-Check the [open registry and decision criteria](docs/integrations.md) for prior reviews. Use the **Integration source or re-review** issue template to propose a reference, report a missing repository or explain why a previous decision should change. A reference does not need a working adapter. Add new unreviewed sources as `pending` in [integrations.csv](docs/integrations.csv).
+Check the [open registry](docs/integrations.md) and apply the [selection criteria](docs/selection.md). Use the [source issue template](.github/ISSUE_TEMPLATE/integration.md) to propose a reference, report a missing repository, request a re-review or nominate a practice for the [Hall of Fame](docs/hall-of-fame.md). A reference does not need a working adapter. Add new unreviewed sources as `pending` in [integrations.csv](docs/integrations.csv).
 
 Include the platform ID, countries, categories, currency, supported operations, authorization requirements, upstream documentation and rate limits. Explain whether the data describes a listing, a variant, a final quote or an estimate. Prefer a supported buyer API. Respect the provider's access rules, licenses and rate limits.
 

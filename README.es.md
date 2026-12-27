@@ -14,6 +14,8 @@ o comparar ofertas entre varios.
 
 [Matriz de compatibilidad](docs/integrations.md) · [Registro de decisiones](docs/integrations.csv) · [Proponer una fuente](.github/ISSUE_TEMPLATE/integration.md)
 
+[Criterios de selección](docs/selection.md) · [Salón de la fama](docs/hall-of-fame.md)
+
 ## Por qué
 
 - **Un único punto de entrada.** El agente llama a las mismas herramientas; las diferencias de

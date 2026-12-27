@@ -1,6 +1,6 @@
 ---
 name: Integration source or re-review
-about: Suggest a missing repository, propose a reference or revisit an existing decision
+about: Propose a source, revisit a decision or nominate a Hall of Fame practice
 title: "[Source] owner/project: market and purpose"
 ---
 
@@ -8,7 +8,9 @@ title: "[Source] owner/project: market and purpose"
 
 **Marketplace, country, direction:** Buyer search, seller tools, analytics, parser, etc.
 
-**Proposal:** Reference only, candidate for integration, or re-review? Check `docs/integrations.csv` first. If listed, what changed since the last decision?
+**Proposal:** Reference, integration candidate, re-review or Hall of Fame nomination? Check `docs/integrations.csv` and `docs/selection.md` first. If listed, what is new?
+
+**For Hall of Fame nominations:** Link a specific revision. What should another adapter learn, how can we check it, and what should we leave out?
 
 **Evidence and date (YYYY-MM-DD):** Release or revision, documentation, license, exact search tool, result shape and test level. Say explicitly if not reviewed.
 

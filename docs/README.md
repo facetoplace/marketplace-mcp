@@ -7,6 +7,7 @@
 | Install, run or test the server | [Quick start](quickstart.md) |
 | Check which marketplaces work out of the box | [Platform catalog by region](platforms.md) |
 | Review project decisions and missing sources | [Compatibility matrix](integrations.md) · [Open registry](integrations.csv) |
+| Evaluate a provider or nominate a design worth adopting | [Selection criteria](selection.md) · [Hall of Fame](hall-of-fame.md) |
 | Install optional store and eBay modules | [Search modules](modules.md) |
 | Connect a provider without modifying Python | [External MCP configuration](external-mcp.md) |
 | Understand the search and ranking paths | [Architecture](architecture.md) |

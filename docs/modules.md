@@ -51,6 +51,17 @@ Respect provider terms and rate limits. Browser-dependent sources should use a d
 
 On 2026-12-27 the Windows checkout used Python 3.13 and the pinned sources above. All twelve installed executables exposed the configured search names and accepted the required argument shape at discovery. The Ozon and eBay processes also returned synthetic listings through `tools/call` over stdio with the upstream data fetch replaced locally. Neither test queried a live store. No other upstream call is implied by a passing mapping test.
 
+A separate read-only search on 2026-12-27 used `search_marketplace` at `dfed7d6`, with a limit of three per storefront and no personal sessions. The ten RU bindings used real upstream stdio calls. This was one network environment, not a coverage guarantee.
+
+| Scope | Observed outcome |
+| --- | --- |
+| Yandex Market and Yandex Eda (groceries) | Three listings with links and RUB prices each. |
+| Apteka.ru | Three listings with links; only one had a normalized RUB price. |
+| Ozon, Wildberries, Yandex Lavka, Pyaterochka, DNS | Access or transport errors, not empty catalogs. |
+| Avito and AliExpress RU | Rate limit and timeout respectively. |
+| Built-in Plati and FunPay | Three listings with links and RUB prices each. |
+| Taobao and eBay | Not queried live. |
+
 For a re-review run `python tests/run_tests.py`, inspect `external_tools` in a private profile and compare the exact search name and required fields with the [bindings](../src/marketplace_mcp/providers). Test one authorized search separately before reporting live coverage. Record the date, region, source revision and limits in the [registry](integrations.csv); never record credentials or a precise address.
 
 ## Migration

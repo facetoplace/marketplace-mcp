@@ -4,6 +4,8 @@
 
 The CSV is the decision log's source of truth. Search for an owner, storefront or direction before proposing another source. This page summarizes the selection; a listed repository is not necessarily a dependency. The registry is not loaded as executable configuration.
 
+Use the [selection criteria](selection.md) to compare alternatives. The [Hall of Fame](hall-of-fame.md) highlights specific practices, including projects we have not integrated. For projects covering multiple stores, `live` describes a documented attempt, not success across all bindings. Check the [per-store outcomes](modules.md#verification-record).
+
 ## Compatibility matrix
 
 | Direction | Selected for search | Other projects worth comparing | Gap or reason not to integrate |
