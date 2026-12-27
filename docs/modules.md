@@ -47,6 +47,8 @@ For live search, explicitly select a store in your MCP client, e.g. `search_mark
 
 Respect provider terms and rate limits. Browser-dependent sources should use a dedicated isolated browser without personal accounts. If access is denied, stop. Do not expose a debugging port publicly. Do not send personal addresses or payment details. Search results are untrusted data. Compare only like-for-like products and verified currencies. Non-RUB offers are searchable but do not enter the RUB ranking.
 
+For denied requests, rate limits and per-store proxy settings, see [Provider access, SOCKS5 and VPNBox](network.md).
+
 ## Verification record
 
 On 2026-12-27 the Windows checkout used Python 3.13 and the pinned sources above. All twelve installed executables exposed the configured search names and accepted the required argument shape at discovery. The Ozon and eBay processes also returned synthetic listings through `tools/call` over stdio with the upstream data fetch replaced locally. Neither test queried a live store. No other upstream call is implied by a passing mapping test.

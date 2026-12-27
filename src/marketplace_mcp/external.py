@@ -568,6 +568,47 @@ def _compact_raw(value: Any, max_chars: int = 4000) -> Any:
     return text if len(text) <= max_chars else text[:max_chars] + "…"
 
 
+def _search_failure(server: ExternalServer, result: dict) -> dict | None:
+    data = result.get("data")
+    if not isinstance(data, dict):
+        data = {}
+    status = str(data.get("status_code", ""))
+    status = int(status) if re.fullmatch(r"[45][0-9]{2}", status) else None
+    rejected = server.module and (data.get("error") or data.get("status") == "error")
+    if not (result.get("is_error") or status or rejected):
+        return None
+    failure = {"platform": server.platform or server.id, "server": server.id,
+               "error": f"{server.id}: search failed; check provider access", "offers": []}
+    if status:
+        failure.update(status_code=status, error=f"{server.id}: search failed (HTTP {status})")
+    code = data.get("error")
+    if code in ("auth_missing", "rate_limited", "timeout", "transport_down", "parser_drift",
+                "bad_request", "permission_denied", "challenge_required", "not_found"):
+        failure["provider_error"] = code
+    if data.get("requires_user_action") is True:
+        failure["requires_user_action"] = True
+    if status == 429 or code == "rate_limited":
+        delay = data.get("retry_after_s")
+        if type(delay) in (int, float) and 0 < delay < float("inf"):
+            failure["retry_after_s"] = delay
+            failure["diagnostic"] = f"Rate limited. Wait at least {delay} seconds before retrying."
+        else:
+            failure["diagnostic"] = "Rate limited. Stop and respect the provider's retry window."
+    elif status == 401 or code == "auth_missing":
+        failure["diagnostic"] = "Check provider authorization in the private profile. Do not share credentials."
+    elif code == "challenge_required" or failure.get("requires_user_action"):
+        failure["diagnostic"] = "Stop. The provider requires a user check in its own interface."
+        failure["requires_user_action"] = True
+    elif status == 403 or code == "permission_denied":
+        hint = "Access denied. Stop and check permissions and regional availability."
+        if status == 403 and server.module == "ru" and server.id in providers.ru.PROXY_ENV:
+            key = providers.ru.PROXY_ENV[server.id]
+            hint += (f" For authorized network diagnostics only, check {key} (SOCKS5, HTTP tier)"
+                     " or your VPNBox connection via FaceToPlace MCP. See docs/network.md.")
+        failure["diagnostic"] = hint
+    return failure
+
+
 def search_external(server: ExternalServer, query: str, limit: int | None = None,
                     timeout: float = 120.0) -> dict:
     """Вызывает поиск внешнего MCP и нормализует результат в единую модель."""
@@ -615,11 +656,12 @@ def search_external(server: ExternalServer, query: str, limit: int | None = None
         result = call_tool(server, tool["name"], arguments, timeout=timeout)
     except ExternalMCPError as exc:
         return {"error": str(exc), "offers": []}
+    failure = _search_failure(server, result)
+    if failure:
+        return failure
     data = result.get("data")
     degraded = False
     if server.module:
-        if result.get("is_error"):
-            return {"error": f"{server.id}: search failed; check provider access", "offers": []}
         if isinstance(data, dict):
             metadata = data.get("_meta") or data.get("meta")
             degraded = isinstance(metadata, dict) and metadata.get("healthy") is False
@@ -649,9 +691,6 @@ def search_external(server: ExternalServer, query: str, limit: int | None = None
     }
     if degraded:
         out["warning"] = "Provider reported degraded data; results excluded from ranking."
-    if result.get("is_error"):
-        out["error"] = "Внешний MCP вернул ошибку."
-        out["diagnostic"] = _compact_raw(result.get("text") or data)
     if not offers:
         # Отдаём ограниченный сырой ответ, чтобы агент увидел структуру и причину.
         out["raw"] = _compact_raw(data)

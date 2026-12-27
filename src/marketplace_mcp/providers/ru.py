@@ -1,5 +1,14 @@
 """Store-specific contracts in ru-marketplace-mcp 3.1.2."""
 
+PROXY_ENV = {
+    "ozon": "OZON_PROXY",
+    "wildberries": "WB_PROXY",
+    "avito": "AVITO_PROXY",
+    "yandex_market": "YANDEX_PROXY",
+    "yandex_lavka": "LAVKA_PROXY",
+    "yandex_eda": "YANDEX_EDA_PROXY",
+}
+
 SEARCH = {
     "ozon": ("ozon-mcp", "ozon_search"),
     "wildberries": ("wb-mcp", "wb_search"),

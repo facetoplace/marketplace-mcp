@@ -862,6 +862,9 @@ def compare_marketplace(query: str, platforms: list[str] | None = None, limit: i
             res = external.search_external(server, query, limit=50)
             if res.get("error"):
                 notes.append(f"{p} ошибка: {res['error']}")
+                if res.get("diagnostic"):
+                    notes.append(f"{p}: {res['diagnostic']}")
+                continue
             rows = res.get("offers", [])
             ranked = _external_to_model(p, rows)
             merged += ranked

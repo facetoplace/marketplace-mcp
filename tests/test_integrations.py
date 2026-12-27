@@ -14,7 +14,7 @@ def profiles():
     return {entry.id: entry for entry in external.load_servers(external.DEFAULT_CONFIG)}
 
 
-def search(platform, payload, limit=5):
+def search(platform, payload, limit=5, is_error=False):
     profile = profiles()[platform]
     profile.enabled = True
     props = {"query": {"type": "string"}}
@@ -22,9 +22,11 @@ def search(platform, payload, limit=5):
         props["limit"] = {"type": "integer"}
     tool = {"name": profile.roles["search"], "inputSchema": {"properties": props, "required": ["query"]}}
     with patch.object(external, "list_tools", return_value=[tool]), patch.object(
-        external, "call_tool", return_value={"data": payload, "is_error": False}
-    ):
-        return external.search_external(profile, "test + товар", limit)
+        external, "call_tool", return_value={"data": payload, "is_error": is_error}
+    ) as call:
+        result = external.search_external(profile, "test + товар", limit)
+        call.assert_called_once()
+        return result
 
 
 def test_decision_register_matches_installed_bindings():
@@ -128,3 +130,55 @@ def test_store_limit_and_inactive_listings():
     assert providers.search_arguments("ru", "apteka", schema, "test", 40)["limit"] == 25
     schema["properties"]["include_inactive"] = {"type": "boolean"}
     assert providers.search_arguments("ru", "avito", schema, "test", 2)["include_inactive"] is False
+
+
+def test_forbidden_has_scoped_network_help_without_leaking_upstream_data():
+    payload = {"status_code": "403", "error": "transport_down", "message": "private diagnostic",
+               "next_step": "private instruction", "items": [{"title": "private listing"}]}
+    for is_error in (True, False):
+        result = search("wildberries", payload, is_error=is_error)
+        assert result["status_code"] == 403 and result["provider_error"] == "transport_down"
+        assert "WB_PROXY" in result["diagnostic"] and "VPNBox" in result["diagnostic"]
+        assert not result["offers"] and "private" not in str(result)
+    for store in ("ebay", "dns", "pyaterochka"):
+        result = search(store, {"status_code": 403, "items": []})
+        assert result["error"] and "SOCKS" not in str(result)
+    unstructured = search("ozon", "private message mentions HTTP 403", is_error=True)
+    assert "status_code" not in unstructured and "private" not in str(unstructured)
+
+
+def test_auth_challenge_and_throttling_do_not_suggest_network_changes():
+    for payload in ({"error": "challenge_required", "status_code": 403}, {"status_code": 401},
+                    {"requires_user_action": True, "status_code": 403},
+                    {"status_code": 429, "retry_after_s": 60}, {"error": "rate_limited", "retry_after_s": "private"}):
+        result = search("ozon", payload, is_error=True)
+        assert result["diagnostic"] and "VPNBox" not in str(result) and "SOCKS" not in str(result)
+        assert result.get("retry_after_s") == (60 if payload.get("status_code") == 429 else None)
+        if payload.get("error") == "challenge_required":
+            assert result["requires_user_action"] is True
+
+
+def test_proxy_settings_stay_in_the_selected_module_process():
+    entries = profiles()
+    for store, key in providers.ru.PROXY_ENV.items():
+        profile = entries[store]
+        assert not profile.env
+        profile.env = {key: "socks5://127.0.0.1:1080"}
+        restored = external._coerce_server(profile.to_dict())
+        assert external._stdio_params(restored).env == profile.env
+    assert not external._stdio_params(entries["ebay"]).env
+    with patch.object(external, "load_servers", return_value=list(entries.values())):
+        assert "socks5" not in str(server.external_servers())
+
+
+def test_comparison_preserves_access_error_instead_of_reporting_zero_results():
+    profile = profiles()["ozon"]
+    profile.enabled = True
+    failure = search("ozon", {"status_code": 403}, is_error=True)
+    with patch.object(external, "find_server", return_value=profile), patch.object(
+        external, "search_external", return_value=failure
+    ):
+        result = server.compare_marketplace("milk", platforms=["ozon"])
+    notes = " ".join(result["notes"])
+    assert "HTTP 403" in notes and "VPNBox" in notes and "0 results" not in notes
+    assert not result["best"]
