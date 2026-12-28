@@ -695,7 +695,7 @@ def search_external(server: ExternalServer, query: str, limit: int | None = None
         for offer in offers:
             row = offer["raw"]
             offer["rankable"] = not (
-                degraded or offer["price_rub"] is None or row.get("is_from_price")
+                degraded or offer["price_rub"] is None or row.get("is_from_price") or server.id == "cian"
                 or row.get("price_kind") in ("card", "wallet") or row.get("availability") == "reserved"
                 or row.get("in_stock") is False or row.get("is_available") is False
             )

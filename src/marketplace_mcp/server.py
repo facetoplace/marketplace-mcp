@@ -39,7 +39,8 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from . import compare, external, funpay, plati, registry
+from . import compare, external, funpay, plati, regions, registry
+from .providers import japan, world
 from .terms import sort_offers, title_has_months
 
 logging.basicConfig(stream=sys.stderr, level=logging.INFO)
@@ -633,12 +634,27 @@ def _load_external(server_id: str) -> external.ExternalServer:
 
 
 @mcp.tool()
-def list_platforms(include_external: bool = True) -> dict:
-    """Список подключённых площадок: встроенные (plati, funpay) и внешние MCP.
+def list_regions() -> dict:
+    """Countries, categories, currencies and access modes for regional shopping."""
+    return regions.list_regions(local=True)
+
+
+@mcp.tool()
+def search_region(country: str, category: str, query: str, limit: int = 3, offset: int = 0,
+                  jp_category: str | None = None) -> dict:
+    """Read-only search across up to three stores per page. Use next_offset. Ask before opening Desktop links."""
+    return regions.search_region(country, category, query, limit, offset, jp_category, local=True)
+
+
+@mcp.tool()
+def list_platforms(include_external: bool = True, country: str | None = None, category: str | None = None) -> dict:
+    """Список подключённых площадок: встроенные и внешние MCP.
 
     Для каждой площадки — краткое описание: доступ, авторизация, валюта, статус и
     источник. Полное описание одной площадки — в platform_info(platform).
     """
+    if country is not None or category is not None:
+        return regions.list_platforms(country, category, local=True, include_external=include_external)
     platforms = registry.all_platforms(include_external=include_external)
     return {"count": len(platforms), "platforms": platforms}
 
@@ -763,7 +779,7 @@ def register_external_server(id: str, title: str = "", platform: str = "",
 
 @mcp.tool()
 def search_marketplace(query: str, platforms: list[str] | None = None,
-                       limit: int = 20) -> dict:
+                       limit: int = 20, jp_category: str | None = None, country: str | None = None) -> dict:
     """Единый поиск по встроенным площадкам и внешним MCP.
 
     platforms — список id (по умолчанию встроенные: plati, funpay). Для поиска по
@@ -772,9 +788,14 @@ def search_marketplace(query: str, platforms: list[str] | None = None,
     пройти её в отдельном профиле Chrome. После подтверждения повторите поиск
     в том же профиле (WB_TRANSPORT=dom). Не переносите cookies или токены в API.
     Цены WB Кошелька (raw.price_kind=wallet) указывайте отдельно от обычных.
+    Для Японии: seven_eleven, familymart, lawson (например, query="鮭", jp_category="onigiri"),
+    rakuten (ссылка для браузера). Категории см. в platform_info. Цены в JPY, остатки неизвестны.
     """
+    international = platforms and all(pid.strip().lower() in (*japan.STORES, *world.SITES) for pid in platforms)
+    if len(query.strip()) > 150 and platforms and any(pid.strip().lower() in world.SITES for pid in platforms):
+        return {"error": "Maximum international query length: 150", "results": []}
     err = _check_query(query)
-    if err:
+    if err and not (international and query.strip()):
         return {"error": err, "results": []}
     limit = max(1, min(int(limit), 100))
     if not platforms:
@@ -782,6 +803,19 @@ def search_marketplace(query: str, platforms: list[str] | None = None,
     results = []
     for pid in platforms:
         p = (pid or "").strip().lower()
+        if country is not None and (p not in regions.PLATFORMS or country.strip().upper() not in regions.markets_for(p)):
+            results.append({"platform": p, "status": "unsupported_market"})
+            continue
+        if p in world.SITES:
+            results.append(world.search(p, country.strip().upper() if country else None, query.strip(), limit, local=True))
+            continue
+        if p == "ebay" and country:
+            from .ecosystem_provider import search
+            results.append(search(p, query, limit, country=country.strip().upper()))
+            continue
+        if p in japan.STORES:
+            results.append(japan.search(p, query.strip(), limit, jp_category))
+            continue
         if p in registry.NATIVE_PLATFORMS:
             results.append(_native_search(p, query, limit))
             continue
@@ -845,7 +879,9 @@ def compare_marketplace(query: str, platforms: list[str] | None = None, limit: i
     notes: list[str] = []
     for pid in platforms:
         p = (pid or "").strip().lower()
-        if p == "plati":
+        if p in japan.STORES or p in world.SITES:
+            notes.append(f"{p}: используйте search_marketplace, сравнение только в RUB")
+        elif p == "plati":
             offers = list(plati.iter_offers(query, max_pages=1))
             merged += [compare.from_plati(o) for o in offers]
             notes.append(f"plati: {len(offers)}")

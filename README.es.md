@@ -30,11 +30,46 @@ o comparar ofertas entre varios.
 
 [Documentación](docs/README.md) · [Instalación en Windows, macOS y Linux](docs/quickstart.md) · [Plataformas por región](docs/platforms.md) · [Planes](docs/roadmap.md) · [Contribuir](CONTRIBUTING.md)
 
+## Cobertura por país
+
+[Catálogo regional](docs/regions.md): 80 identificadores en 45 mercados, incluidos módulos opcionales y enlaces al navegador.
+
+| Mercado / plataformas | Códigos de país | Cómo buscar |
+| --- | --- | --- |
+| Rusia | `RU` | Plati y FunPay integrados. Módulos opcionales para Magnit, Yandex Market, farmacias y más. La búsqueda regional devuelve enlaces para Ozon, Wildberries y Avito. |
+| Japón | `JP` | Búsqueda por categoría en 7-Eleven, FamilyMart y Lawson. Rakuten se abre en el navegador. |
+| India · Amazon.in, Flipkart | `IN` | Módulo opcional para ambas tiendas; precios en INR verificados en vivo. |
+| China | `CN` | Módulos locales para JD y Taobao. La búsqueda regional devuelve enlaces para Taobao, 1688 y Xiaohongshu. |
+| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | Logimu con autorización: `AU BR CA DE ES FR GB IT JP MX US`. Navegador en los demás mercados. |
+| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | API con autorización en EE. UU.; navegador en los demás mercados. |
+| idealo | `AT DE ES FR GB IT` | Servicio opcional con autorización. |
+| Walmart (Logimu) | `US` | Servicio opcional con autorización. |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | Módulos locales privados |
+| Wallapop, Vinted | `ES` | Módulos locales privados |
+| AliExpress Canada | `CA` | Módulos locales privados |
+| Digikala | `IR` | Módulo opcional; búsqueda en vivo aún sin verificar. |
+| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | Solo enlace al navegador. |
+| Shopee | `BR ID MY PH SG TH TW VN` | Solo enlace al navegador. |
+| Lazada | `ID MY PH SG TH VN` | Solo enlace al navegador. |
+| Noon | `AE EG SA` | Solo enlace al navegador. |
+| Jumia | `EG KE NG` | Solo enlace al navegador. |
+| Coupang | `KR` | Solo enlace al navegador. |
+| Kaspi | `KZ` | Solo enlace al navegador. |
+| Trendyol | `TR` | Solo enlace al navegador. |
+
+### Próximos objetivos
+
+Añadir tiendas de conveniencia en Taiwán y Tailandia, ampliar la oferta en India y probar la búsqueda directa en Coupang, Mercado Libre, Noon y Jumia. En Rusia y Japón queremos precisar la disponibilidad por tienda y distinguir precios normales de descuentos por fidelidad.
+
+[Hoja de ruta comunitaria](docs/roadmap.md) · [Proponer un conector](.github/ISSUE_TEMPLATE/integration.md)
+
 ## Búsqueda mediante FaceToPlace Ecosystem MCP
 
 Para buscar sin instalar el servidor local, conecta tu cliente MCP a `https://facetoplace.app/eco` (Streamable HTTP). Llama a `marketplace_search` con `{"platform":"ebay","query":"camera","limit":3}`. En Neron Agent la herramienta se llama `facetoplace_marketplace_search`.
 
-Las [14 plataformas](docs/platforms.md) cubren Rusia, China, Estados Unidos y productos digitales internacionales. Algunas devuelven un enlace para el navegador local (`desktop_required`) en lugar de ofertas. [Configuración y ejemplos](docs/ecosystem.md). Para usar todas las herramientas, instala el servidor stdio local.
+Consulta el esquema activo para conocer las rutas disponibles. Algunas devuelven un enlace para el navegador local (`desktop_required`) en lugar de ofertas. [Configuración y ejemplos](docs/ecosystem.md). Para usar todas las herramientas, instala el servidor stdio local.
+
+`list_regions()` → `list_platforms(country="IN", category="electronics")` → `search_region(country="IN", category="electronics", query="kettle")`
 
 ## Instalación
 
@@ -96,7 +131,7 @@ stdio e imprime el resultado JSON):
 | `funpay_chips_categories(query="", limit=50)` | Categorías de moneda/oro de FunPay (`/chips/<id>/`) por nombre de juego; devuelve `id`. |
 | `funpay_chips_lots(chip_id, server=None, limit=100)` | Lotes de moneda de FunPay por `id`, del más barato; `server` filtra por nombre de servidor. |
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | Oro/moneda de un servidor concreto en una llamada: elige la categoría y encuentra el servidor. |
-| `list_platforms(include_external=True)` | Lista de plataformas: integradas (plati, funpay) **y MCP externos** — con acceso, divisa, estado y fuente. |
+| `list_platforms(include_external=True, country=None, category=None)` | Lista de plataformas: integradas (plati, funpay) **y MCP externos** — con acceso, divisa, estado y fuente. |
 | `platform_info(platform)` | Descripción completa de la plataforma para el agente: acceso, autenticación, límites, capacidades, fuente. |
 | `search_marketplace(query, platforms=None, limit=20)` | Busca en las plataformas integradas por defecto. Indica los identificadores para incluir MCP externos habilitados. |
 | `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | Compara y clasifica las ofertas de las plataformas seleccionadas. |
@@ -107,7 +142,7 @@ Las consultas deben tener al menos 3 caracteres.
 
 ## MCP externos como plataformas
 
-Los [módulos opcionales](docs/modules.md) ofrecen 12 perfiles de búsqueda, incluidos Ozon y eBay. Instala el módulo y activa los perfiles en una copia privada de `config/external_servers.json`. Están desactivados por defecto. Detectar una herramienta no garantiza acceso al catálogo en vivo.
+Los [módulos opcionales](docs/modules.md) ofrecen 50 perfiles de búsqueda, incluidos Ozon y eBay. Instala el módulo y activa los perfiles en una copia privada de `config/external_servers.json`. Están desactivados por defecto. Detectar una herramienta no garantiza acceso al catálogo en vivo.
 
 ```bash
 # qué está configurado

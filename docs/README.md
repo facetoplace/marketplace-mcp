@@ -1,5 +1,7 @@
 # Marketplace MCP documentation
 
+[Regional discovery, search modes and setup](regions.md)
+
 [English](../README.md) · [Русский](../README.ru.md) · [简体中文](../README.zh-CN.md) · [Español](../README.es.md)
 
 | Task | Guide |

@@ -4,7 +4,7 @@
 
 Marketplace MCP 是一个模块化的 [MCP](https://modelcontextprotocol.io) 服务器。智能体可以用同一套工具**跨平台搜索商品和比较报价**。
 
-服务器内置 **plati.market** 和 **FunPay** 适配器。[可选模块](docs/modules.md)支持接入 Ozon、eBay 等 12 个商城，默认关闭。能列出搜索工具，并不代表能实时访问该商城的商品目录。
+服务器内置 **plati.market** 和 **FunPay** 适配器。[可选模块](docs/modules.md)支持接入 Ozon、eBay 等 50 个商城，默认关闭。能列出搜索工具，并不代表能实时访问该商城的商品目录。
 
 [兼容性矩阵](docs/integrations.md) · [公开的集成评审记录](docs/integrations.csv) · [推荐数据源](.github/ISSUE_TEMPLATE/integration.md)
 
@@ -20,11 +20,46 @@ Marketplace MCP 是一个模块化的 [MCP](https://modelcontextprotocol.io) 服
 
 [文档目录](docs/README.md) · [Windows、macOS 和 Linux 安装指南](docs/quickstart.md) · [按地区查看平台](docs/platforms.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
 
+## 各市场支持情况
+
+[区域目录](docs/regions.md)覆盖 45 个市场的 80 个平台标识，包括可选模块和浏览器链接。
+
+| 市场 / 平台 | 国家或地区代码 | 搜索方式 |
+| --- | --- | --- |
+| 俄罗斯 | `RU` | 内置 Plati 和 FunPay。Magnit、Yandex Market、药店等可通过模块接入。区域搜索为 Ozon、Wildberries 和 Avito 返回浏览器链接。 |
+| 日本 | `JP` | 内置 7-Eleven、FamilyMart 和 Lawson 的分类搜索。Rakuten 通过浏览器访问。 |
+| 印度 · Amazon.in, Flipkart | `IN` | 两个平台均有可选模块，已验证实时印度卢比价格。 |
+| 中国 | `CN` | 京东和淘宝可使用本地模块。区域搜索为淘宝、1688 和小红书返回链接。 |
+| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | 以下市场可授权使用 Logimu: `AU BR CA DE ES FR GB IT JP MX US`. 其余市场通过浏览器访问。 |
+| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | 美国可授权使用 API，其余市场通过浏览器访问。 |
+| idealo | `AT DE ES FR GB IT` | 可选服务，需要授权。 |
+| Walmart (Logimu) | `US` | 可选服务，需要授权。 |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | 私有本地模块 |
+| Wallapop, Vinted | `ES` | 私有本地模块 |
+| AliExpress Canada | `CA` | 私有本地模块 |
+| Digikala | `IR` | 可选模块，尚未验证实时搜索。 |
+| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | 仅提供浏览器链接。 |
+| Shopee | `BR ID MY PH SG TH TW VN` | 仅提供浏览器链接。 |
+| Lazada | `ID MY PH SG TH VN` | 仅提供浏览器链接。 |
+| Noon | `AE EG SA` | 仅提供浏览器链接。 |
+| Jumia | `EG KE NG` | 仅提供浏览器链接。 |
+| Coupang | `KR` | 仅提供浏览器链接。 |
+| Kaspi | `KZ` | 仅提供浏览器链接。 |
+| Trendyol | `TR` | 仅提供浏览器链接。 |
+
+### 下一步计划
+
+接入台湾和泰国的便利店，扩展印度市场，并验证 Coupang、Mercado Libre、Noon 和 Jumia 的直接搜索。在俄罗斯和日本，重点改进门店库存信息，区分普通价与会员价。
+
+[社区路线图](docs/roadmap.md) · [推荐连接器](.github/ISSUE_TEMPLATE/integration.md)
+
 ## 通过 FaceToPlace Ecosystem MCP 搜索
 
 无需本地安装即可进行只读搜索。将 MCP 客户端连接到 `https://facetoplace.app/eco`（Streamable HTTP），使用 `{"platform":"taobao","query":"茶叶","limit":3}` 调用 `marketplace_search`。在 Neron Agent 中，工具名为 `facetoplace_marketplace_search`。
 
-[14 个平台](docs/platforms.md)涵盖中国、俄罗斯、美国和全球数字商品市场。部分平台返回本地浏览器搜索链接（`desktop_required`），而非商品列表。[配置与示例](docs/ecosystem.md)。如需全部工具，请按下文安装本地 stdio 服务。
+已部署的平台以服务器当前的工具定义为准。部分平台返回本地浏览器搜索链接（`desktop_required`），而非商品列表。[配置与示例](docs/ecosystem.md)。如需全部工具，请按下文安装本地 stdio 服务。
+
+`list_regions()` → `list_platforms(country="IN", category="electronics")` → `search_region(country="IN", category="electronics", query="kettle")`
 
 ## 安装
 
@@ -85,7 +120,7 @@ PYTHONPATH=src .venv/bin/python -m marketplace_mcp.server
 | `funpay_chips_categories(query="", limit=50)` | 按游戏名称搜索 FunPay 游戏币或金币分类（`/chips/<id>/`），返回 `id`。 |
 | `funpay_chips_lots(chip_id, server=None, limit=100)` | 按分类 `id` 获取游戏币报价，按价格升序排列。可用 `server` 筛选服务器。 |
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | 自动查找分类和游戏服务器，一次调用即可获得该服务器的游戏币报价。 |
-| `list_platforms(include_external=True)` | 列出内置平台和外部 MCP，包括访问方式、币种、状态和来源。 |
+| `list_platforms(include_external=True, country=None, category=None)` | 列出内置平台和外部 MCP，包括访问方式、币种、状态和来源。 |
 | `platform_info(platform)` | 返回平台详情，包括访问方式、认证、限制、功能和来源。 |
 | `search_marketplace(query, platforms=None, limit=20)` | 默认搜索内置平台。传入平台 ID 可搜索已启用的外部 MCP。 |
 | `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | 比较所选平台的报价并排序。 |

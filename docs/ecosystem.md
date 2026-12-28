@@ -1,6 +1,6 @@
 # Marketplace search for Neron Agent
 
-Marketplace publishes one signed, read-only tool through FaceToPlace Ecosystem: `marketplace_search`.
+Marketplace publishes four signed, read-only tools through FaceToPlace Ecosystem: `marketplace_search`, `marketplace_list_regions`, `marketplace_list_platforms` and `marketplace_search_region`. Check `tools/list` first: older deployments may only expose single-store search.
 The full stdio MCP, including configuration and external tool management, stays private.
 `public` means an anonymous user may search through the gateway, not that the
 provider accepts unsigned requests. Apply request limits at the gateway.
@@ -42,7 +42,7 @@ Add this entry once to the array in the gateway's `ecosystem/projects.json`:
   "url": "http://127.0.0.1:18745/mcp",
   "host": "facetoplace.app",
   "auth": "delegation",
-  "tools": {"search": "public"},
+  "tools": {"search": "public", "list_regions": "public", "list_platforms": "public", "search_region": "public"},
   "writes": []
 }
 ```
@@ -52,7 +52,7 @@ For the legacy port-based gateway, use **only** the entry below instead and set
 `PROJECT_MARKETPLACE_PORT=18745`:
 
 ```json
-{"name":"marketplace","tools":{"search":"public"},"writes":[]}
+{"name":"marketplace","tools":{"search":"public","list_regions":"public","list_platforms":"public","search_region":"public"},"writes":[]}
 ```
 
 With the corresponding setting in a test shell, run `python scripts/check_ecosystem.py`
@@ -62,6 +62,8 @@ restart the gateway and refresh tool discovery in Neron Agent.
 
 ## Agent workflow
 
+For a country or category, discover `facetoplace_marketplace_list_regions`, then `facetoplace_marketplace_list_platforms` and `facetoplace_marketplace_search_region`. Follow the [regional workflow](regions.md); check each result separately. For a named store or an older deployment, use single-store search.
+
 Use `find_tools` to discover `facetoplace_marketplace_search` through the FaceToPlace
 connection, then `call_tool` with arguments such as:
 
@@ -69,17 +71,21 @@ connection, then `call_tool` with arguments such as:
 {"platform":"avito","query":"чайник","limit":3}
 ```
 
-Choose one platform, a query of 3–150 characters (1–150 for Taobao) and a limit of 1–10 (default 5).
+Choose one platform, a query of 3–150 characters (1–150 for Taobao and Japan) and a limit of 1–10 (default 5).
 Use the requested market rather than inferring it from the language. Check the live schema
 and [platform catalog](platforms.md). Keep prices in the original currency: `region` and
 `currency` describe the target market, not shipping eligibility or a conversion rate.
 
+- Japan: `{"platform":"familymart","jp_category":"onigiri","query":"鮭"}` filters the first category page. See [scope and prices](platforms.md#japan). `seven_eleven` and `lawson` use the same format. `rakuten` returns a Desktop search link.
 - `plati` and `funpay` search in the cloud (RU/global, RUB). `yandex_market`, `yandex_lavka` and `yandex_eda`
   require the corresponding enabled [RU module](modules.md) on the provider.
   `not_configured` and `unavailable` are not zero matches.
 - `wildberries`, `ozon`, `avito`, `dns`, `apteka`, `aliexpress` and `pyaterochka` (RU/RUB)
   and `taobao` (CN/CNY, including Tmall) return `desktop_required`, not offers.
-  `ebay` (US/USD) uses the authorized eBay module when enabled, otherwise Desktop.
+  `ebay` defaults to US/USD and uses the authorized US module when enabled, otherwise Desktop.
+  To choose a regional storefront use `{"platform":"ebay","query":"camera","ebay_site":"DE"}`.
+  [Site codes](https://developer.ebay.com/develop/guides/sell/using-ebay-restful-apis): US, CA, GB, AU, AT, BE, CH, DE, ES, FR, IE, IT, NL, PL, HK, MY, PH, SG, TW.
+  Non-US routes are Desktop links only. Check the final hostname and displayed currency after redirects.
   The provider cannot launch a browser. Ask the user for permission first.
   If Desktop is unavailable, offer the returned search link instead.
 - Pass the returned `browser_session_start` object to the tool of that name.

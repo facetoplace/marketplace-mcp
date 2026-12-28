@@ -20,9 +20,19 @@ def binding(module: str, platform: str) -> tuple[str, str]:
 
 def search_arguments(module: str, platform: str, schema: dict, query: str, limit: int | None) -> dict:
     props = schema.get("properties", {})
-    if props.get("query", {}).get("type") != "string":
-        raise ValueError(f"{platform}: incompatible query schema")
-    arguments = {"query": query}
+    if module == "ru" and platform == "cian":
+        deal, _, region = query.partition(":")
+        if "deal" not in props or "region" not in props or not ru.valid_input(platform, query):
+            raise ValueError("cian: use deal:region, e.g. rent:1 (Moscow) or sale:2 (St Petersburg)")
+        arguments = {"deal": deal, "region": region}
+    elif module == "ru" and platform == "detmir":
+        if "alias" not in props or not ru.valid_input(platform, query):
+            raise ValueError("detmir: use a category alias such as pups, not free text")
+        arguments = {"alias": query}
+    else:
+        if props.get("query", {}).get("type") != "string":
+            raise ValueError(f"{platform}: incompatible query schema")
+        arguments = {"query": query}
     if limit and "limit" in props:
         maximum = props["limit"].get("maximum", 50 if module == "ebay" else 100)
         arguments["limit"] = min(limit, maximum)

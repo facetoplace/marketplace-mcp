@@ -4,7 +4,7 @@
 
 Модульный [MCP](https://modelcontextprotocol.io)-сервер для **поиска и сравнения предложений на разных маркетплейсах** через единый набор инструментов.
 
-**plati.market** и **FunPay** встроены в сервер. [Дополнительные модули](docs/modules.md) позволяют искать на Ozon, eBay и ещё десяти площадках. По умолчанию они выключены. Если инструмент виден в списке, это ещё не означает, что каталог доступен.
+**plati.market** и **FunPay** встроены в сервер. [Дополнительные модули](docs/modules.md) позволяют искать на Ozon, eBay и ещё 48 площадках. По умолчанию они выключены. Если инструмент виден в списке, это ещё не означает, что каталог доступен.
 
 [Матрица совместимости](docs/integrations.md) · [Открытый реестр решений](docs/integrations.csv) · [Предложить источник](.github/ISSUE_TEMPLATE/integration.md)
 
@@ -22,11 +22,46 @@
 
 [Документация](docs/README.md) · [Установка на Windows, macOS и Linux](docs/quickstart.md) · [Площадки по регионам](docs/platforms.md) · [Планы](docs/roadmap.md) · [Как добавить площадку](CONTRIBUTING.md)
 
+## Что поддерживаем по странам
+
+[Региональный каталог](docs/regions.md): 80 площадок на 45 рынках.
+
+| Рынок / площадки | Коды стран | Как работает поиск |
+| --- | --- | --- |
+| Россия | `RU` | Plati и FunPay встроены. Магнит, Яндекс Маркет, аптеки и другие магазины — через модули. Для Ozon, Wildberries и Авито региональный поиск возвращает ссылки. |
+| Япония | `JP` | Встроенный поиск по категориям в 7-Eleven, FamilyMart и Lawson. Rakuten — через браузер. |
+| Индия · Amazon.in, Flipkart | `IN` | Дополнительный модуль для обеих площадок. Проверили живые цены в INR. |
+| Китай | `CN` | Для JD и Taobao есть локальные модули. Региональный поиск по Taobao, 1688 и Xiaohongshu возвращает ссылки. |
+| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | Через Logimu с авторизацией: `AU BR CA DE ES FR GB IT JP MX US`. Остальные рынки — через браузер. |
+| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | В США — API с авторизацией, в остальных странах — браузер. |
+| idealo | `AT DE ES FR GB IT` | Дополнительный сервис с авторизацией. |
+| Walmart (Logimu) | `US` | Дополнительный сервис с авторизацией. |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | Приватные локальные модули |
+| Wallapop, Vinted | `ES` | Приватные локальные модули |
+| AliExpress Canada | `CA` | Приватные локальные модули |
+| Digikala | `IR` | Дополнительный модуль. Живой поиск пока не подтверждён. |
+| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | Только ссылка для браузера. |
+| Shopee | `BR ID MY PH SG TH TW VN` | Только ссылка для браузера. |
+| Lazada | `ID MY PH SG TH VN` | Только ссылка для браузера. |
+| Noon | `AE EG SA` | Только ссылка для браузера. |
+| Jumia | `EG KE NG` | Только ссылка для браузера. |
+| Coupang | `KR` | Только ссылка для браузера. |
+| Kaspi | `KZ` | Только ссылка для браузера. |
+| Trendyol | `TR` | Только ссылка для браузера. |
+
+### Куда движемся дальше
+
+Хотим добавить магазины у дома на Тайване и в Таиланде, расширить выбор площадок в Индии и проверить прямой поиск в Coupang, Mercado Libre, Noon и Jumia. В России и Японии цель — точнее показывать наличие в конкретном магазине и отличать обычные цены от скидок по карте.
+
+[План для сообщества](docs/roadmap.md) · [Предложить коннектор](.github/ISSUE_TEMPLATE/integration.md)
+
 ## Поиск через FaceToPlace Ecosystem MCP
 
 Для поиска без локальной установки подключите MCP-клиент к `https://facetoplace.app/eco` (Streamable HTTP). Вызовите `marketplace_search` с параметрами `{"platform":"yandex_market","query":"чайник","limit":3}`. В Neron Agent инструмент называется `facetoplace_marketplace_search`.
 
-В [каталоге 14 площадок](docs/platforms.md): Россия, Китай, США и международные цифровые товары. Некоторые витрины возвращают ссылку для локального браузера (`desktop_required`), а не товары. [Настройка и примеры](docs/ecosystem.md). Полный набор инструментов доступен при локальной установке по stdio.
+Сверяйте доступность с текущей схемой сервера. Некоторые витрины возвращают ссылку для локального браузера (`desktop_required`), а не товары. [Настройка и примеры](docs/ecosystem.md). Полный набор инструментов доступен при локальной установке по stdio.
+
+`list_regions()` → `list_platforms(country="IN", category="electronics")` → `search_region(country="IN", category="electronics", query="kettle")`
 
 ## Установка
 
@@ -88,7 +123,7 @@ PYTHONPATH=src .venv/bin/python -m marketplace_mcp.server
 | `funpay_chips_categories(query="", limit=50)` | Категории валюты/голды FunPay (`/chips/<id>/`) по названию игры; возвращает `id`. |
 | `funpay_chips_lots(chip_id, server=None, limit=100)` | Лоты валюты FunPay по `id`, от дешёвых; `server` фильтрует по имени сервера. |
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | Голда/валюта конкретного сервера одним вызовом: выбирает категорию и находит сервер. |
-| `list_platforms(include_external=True)` | Список площадок: встроенные (plati, funpay) **и внешние MCP** — с доступом, валютой, статусом и источником. |
+| `list_platforms(include_external=True, country=None, category=None)` | Список площадок: встроенные (plati, funpay) **и внешние MCP** — с доступом, валютой, статусом и источником. |
 | `platform_info(platform)` | Полное описание площадки для агента: доступ, авторизация, лимиты, возможности, источник. |
 | `search_marketplace(query, platforms=None, limit=20)` | По умолчанию ищет на встроенных площадках. Чтобы включить в поиск подключённые внешние MCP, передайте идентификаторы площадок. |
 | `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | Сравнивает и ранжирует предложения с выбранных площадок. |

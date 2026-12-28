@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 from . import external
+from .providers import japan, world
 
 # Встроенные адаптеры: метаданные площадок, которые обслуживает этот сервер.
 NATIVE_PLATFORMS: dict[str, dict] = {
@@ -50,6 +51,26 @@ NATIVE_PLATFORMS: dict[str, dict] = {
 }
 
 
+for store, (title, source) in japan.STORES.items():
+    desktop = store == "rakuten"
+    NATIVE_PLATFORMS[store] = {
+        "id": store, "title": title, "region": "JP", "currency": "JPY", "kind": "native",
+        "access": "desktop" if desktop else "catalog", "auth": "none", "status": "experimental",
+        "capabilities": ["search"], "source": source, "categories": list(japan.PAGES.get(store, {})),
+        "limits": "Browser handoff only" if desktop else "First category page; no branch inventory",
+    }
+
+
+for store, sites in world.SITES.items():
+    example = next(iter(sites.values()))
+    NATIVE_PLATFORMS[store] = {
+        "id": store, "title": example["title"], "region": "/".join(sites), "kind": "native",
+        "currency": example["currency"] if len(sites) == 1 else "varies", "status": "experimental",
+        "access": "desktop_or_opt_in_mcp", "capabilities": ["search"], "source": example["url"],
+        "markets": {code: site["currency"] for code, site in sites.items()},
+    }
+
+
 def native_platforms() -> list[dict]:
     return [dict(v) for v in NATIVE_PLATFORMS.values()]
 
@@ -84,7 +105,7 @@ def external_platforms(config_path: str | None = None) -> list[dict]:
         servers = external.load_servers(config_path)
     except external.ExternalMCPError:
         return []
-    return [_external_platform(s) for s in servers]
+    return [_external_platform(binding) for binding in servers if not binding.id.startswith("local_")]
 
 
 def all_platforms(config_path: str | None = None, include_external: bool = True) -> list[dict]:

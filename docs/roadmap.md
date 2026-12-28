@@ -4,7 +4,7 @@ This is a design plan. Only the [platform catalog](platforms.md) describes curre
 
 ## Community targets
 
-All five targets welcome contributions. The two RU entries now have [optional search bindings](modules.md); the remaining work is live validation and regional coverage. The JP IDs are proposals, not callable platforms. Check the [integration registry](integrations.md) before proposing a source.
+The RU entries have [optional search bindings](modules.md). The three JP chains now have [experimental catalog search](platforms.md#japan). Contributions can extend category coverage, regional accuracy and validation. Check the [integration registry](integrations.md) before proposing a source.
 
 | Country | Chain | Proposed ID | First read-only task |
 | --- | --- | --- | --- |
@@ -16,11 +16,13 @@ All five targets welcome contributions. The two RU entries now have [optional se
 
 **Pick a small task.** Follow the [contribution guide](../CONTRIBUTING.md#pick-a-community-target) to document a permitted source, contribute a sanitized fixture, test a parser or implement search. Catalog presence does not prove in-store stock. Report unknown stock or fees as unknown, not zero. Checkout and payment are out of scope.
 
-**International chains:** propose each additional country separately, using the chain ID and country code together. Reuse parsing where possible, but verify the local source, language, currency, taxes and availability independently. A working Japanese integration would not imply worldwide coverage.
+**International chains:** propose each additional country separately, using the chain ID and country code together. Reuse parsing where possible, but verify the local source, language, currency, taxes and availability independently. Japanese coverage does not imply worldwide coverage.
+
+**Next regional targets:** add convenience stores in Taiwan and Thailand, expand India and validate automated search beyond [Desktop links](regions.md) in South Korea, Latin America, the Gulf and Africa. Start with one country and one buyer task. For eBay, validate regional redirects and displayed currency before claiming live coverage.
 
 ## Implementation stages
 
-1. **Country and category routing.** Keep one adapter per provider. Map country codes to provider IDs, supported categories, currencies and languages separately. Start with RU, CN and JP; distinguish marketplace region from the delivery address. Use city or postal area before requesting a precise address.
+1. **Country and category routing.** Keep one adapter per provider. Map country codes to provider IDs, supported categories, currencies and languages separately. Extend the existing regional catalog; distinguish marketplace region from the delivery address. Use city or postal area before requesting a precise address.
 2. **Comparable offers.** Preserve provider identifiers, original prices, quantities, units, availability, timestamps and delivery costs. Do not rank unrelated package sizes or currencies together. Report missing costs instead of assuming zero.
 3. **Groceries and prepared food.** Compare basket totals including delivery fees, minimum order amounts, substitutions and available time slots. Report missing items separately.
 4. **Pharmacy catalog.** Search by the requested product, strength, form and package size. Keep availability lookup separate from medical advice, substitutions and purchases.

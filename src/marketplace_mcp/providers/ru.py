@@ -1,5 +1,7 @@
 """Store-specific contracts in ru-marketplace-mcp 3.1.2."""
 
+import re
+
 PROXY_ENV = {
     "ozon": "OZON_PROXY",
     "wildberries": "WB_PROXY",
@@ -22,6 +24,38 @@ SEARCH = {
     "taobao": ("taobao-mcp", "taobao_search"),
     "aliexpress": ("aliexpress-mcp", "aliexpress_search"),
 }
+
+
+ADDITIONAL = {
+    "groceries": {
+        "magnit": "Магнит", "perekrestok": "Перекрёсток", "vkusvill": "ВкусВилл", "lenta": "Лента",
+        "auchan": "Ашан", "metro": "METRO", "dixy": "Дикси", "globus": "Глобус", "av": "Азбука вкуса",
+    },
+    "electronics": {
+        "citilink": "Ситилинк", "mvideo": "М.Видео", "eldorado": "Эльдорадо", "onlinetrade": "ОнлайнТрейд",
+        "regard": "Регард", "kns": "KNS", "nix": "НИКС", "compday": "CompDay", "bit28": "28bit",
+    },
+    "pharmacy": {"eapteka": "ЕАПТЕКА", "uteka": "Ютека", "zdravcity": "Здравсити"},
+    "home": {
+        "lemanapro": "Лемана ПРО", "petrovich": "Петрович", "vseinstrumenti": "ВсеИнструменты",
+        "maxidom": "Максидом", "baucenter": "Бауцентр", "domlenta": "Дом Лента",
+    },
+    "fashion": {"lamoda": "Lamoda"}, "beauty": {"goldapple": "Золотое Яблоко"},
+    "digital": {"ggsel": "GGSEL", "playerok": "Playerok", "wmcentre": "WMcentre"},
+    "retail": {"megamarket": "Мегамаркет", "priceru": "Price.ru"}, "books": {"chitaigorod": "Читай-город"},
+    "real_estate": {"cian": "ЦИАН"}, "classifieds": {"youla": "Юла"}, "kids": {"detmir": "Детский мир"},
+}
+for stores in ADDITIONAL.values():
+    for store in stores:
+        SEARCH[store] = (f"{store}-mcp", "detmir_category" if store == "detmir" else f"{store}_search")
+
+
+def valid_input(platform, query):
+    if platform == "cian":
+        return bool(re.fullmatch(r"(?:rent|sale|daily):[0-9]{1,9}", query))
+    if platform == "detmir":
+        return bool(re.fullmatch(r"[a-z0-9_-]{1,80}", query))
+    return True
 
 
 def listing(platform: str, item: dict) -> dict:

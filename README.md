@@ -4,7 +4,7 @@
 
 A modular [MCP](https://modelcontextprotocol.io) server for **searching and comparing offers across marketplaces** through a single tool surface.
 
-**plati.market** and **FunPay** are built in. [Optional modules](docs/modules.md) add search bindings for Ozon, eBay and ten other storefronts. They are disabled by default. Tool discovery is not a guarantee of live coverage.
+**plati.market** and **FunPay** are built in. [Optional modules](docs/modules.md) add search bindings for Ozon, eBay and 48 other storefronts. They are disabled by default. Tool discovery is not a guarantee of live coverage.
 
 [Compatibility matrix](docs/integrations.md) · [Open integration registry](docs/integrations.csv) · [Suggest a source](.github/ISSUE_TEMPLATE/integration.md)
 
@@ -20,11 +20,46 @@ A modular [MCP](https://modelcontextprotocol.io) server for **searching and comp
 
 [Documentation](docs/README.md) · [Windows, macOS and Linux setup](docs/quickstart.md) · [Platforms by region](docs/platforms.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
+## Coverage by country
+
+[Regional catalog](docs/regions.md): 80 platform IDs across 45 markets, including optional modules and browser links.
+
+| Market / stores | Country codes | Search access |
+| --- | --- | --- |
+| Russia | `RU` | Plati and FunPay built in. Modules for Magnit, Yandex Market, pharmacies and more. Regional search returns links for Ozon, Wildberries and Avito. |
+| Japan | `JP` | Built-in category search at 7-Eleven, FamilyMart and Lawson. Rakuten uses the browser. |
+| India · Amazon.in, Flipkart | `IN` | Optional module for both stores; live INR prices verified. |
+| China | `CN` | Local modules for JD and Taobao. Regional links for Taobao, 1688 and Xiaohongshu. |
+| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | Authorized Logimu access: `AU BR CA DE ES FR GB IT JP MX US`. Browser elsewhere. |
+| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | US API with credentials; browser elsewhere. |
+| idealo | `AT DE ES FR GB IT` | Optional service with authorization. |
+| Walmart (Logimu) | `US` | Optional service with authorization. |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | Private local modules |
+| Wallapop, Vinted | `ES` | Private local modules |
+| AliExpress Canada | `CA` | Private local modules |
+| Digikala | `IR` | Optional module; live search unverified. |
+| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | Browser link only. |
+| Shopee | `BR ID MY PH SG TH TW VN` | Browser link only. |
+| Lazada | `ID MY PH SG TH VN` | Browser link only. |
+| Noon | `AE EG SA` | Browser link only. |
+| Jumia | `EG KE NG` | Browser link only. |
+| Coupang | `KR` | Browser link only. |
+| Kaspi | `KZ` | Browser link only. |
+| Trendyol | `TR` | Browser link only. |
+
+### Where we’re headed
+
+Add convenience stores in Taiwan and Thailand, expand India beyond Amazon and Flipkart, and test direct search for Coupang, Mercado Libre, Noon and Jumia. In Russia and Japan, improve store-level availability and distinguish regular prices from loyalty discounts.
+
+[Community roadmap](docs/roadmap.md) · [Suggest a connector](.github/ISSUE_TEMPLATE/integration.md)
+
 ## Hosted search via FaceToPlace Ecosystem MCP
 
 For read-only search without a local installation, connect your MCP client to `https://facetoplace.app/eco` (Streamable HTTP). Call `marketplace_search` with `{"platform":"taobao","query":"茶叶","limit":3}`. Neron Agent discovers it as `facetoplace_marketplace_search`.
 
-The [14 marketplaces](docs/platforms.md) cover Russia, China, the US and global digital goods. Some return a search link for a local browser (`desktop_required`), not listings. [Setup and examples](docs/ecosystem.md). For the full local toolset, install the stdio server below.
+Check the live schema for deployed routes. Some return a search link for a local browser (`desktop_required`), not listings. [Setup and examples](docs/ecosystem.md). For the full local toolset, install the stdio server below.
+
+`list_regions()` → `list_platforms(country="IN", category="electronics")` → `search_region(country="IN", category="electronics", query="kettle")`
 
 ## Install
 
@@ -85,9 +120,9 @@ When the server is not connected to a client, use the runner script (it starts t
 | `funpay_chips_categories(query="", limit=50)` | FunPay currency/gold categories (`/chips/<id>/`) by game name; returns `id`. |
 | `funpay_chips_lots(chip_id, server=None, limit=100)` | FunPay currency lots by `id`, cheapest first; `server` filters by server name. |
 | `funpay_gold(server, chip_id=0, query="world of warcraft", limit=100)` | Gold/currency of a specific server in one call: picks the category and finds the server. |
-| `list_platforms(include_external=True)` | List platforms: built-in (plati, funpay) **and external MCPs** — with access, currency, status and source. |
+| `list_platforms(include_external=True, country=None, category=None)` | List built-in platforms and external MCPs with access, currency, status and source. |
 | `platform_info(platform)` | Full platform description for the agent: access, auth, limits, capabilities, source. |
-| `search_marketplace(query, platforms=None, limit=20)` | Search the built-in platforms by default. Pass platform IDs to include enabled external MCPs. |
+| `search_marketplace(query, platforms=None, limit=20, jp_category=None)` | Defaults to Plati and FunPay. Pass IDs for [Japan](docs/platforms.md#japan) or enabled external MCPs. |
 | `compare_marketplace(query, platforms=None, limit=10, exclude_noise=True)` | Compare and rank offers across the selected platforms. |
 | `external_servers(check=False)` | External MCPs from `config/external_servers.json`; `check=True` connects and shows their tools. |
 | `external_tools(server_id)` | Tools of one external MCP (`tools/list`). |

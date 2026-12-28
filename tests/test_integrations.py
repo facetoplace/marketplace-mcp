@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from marketplace_mcp import external, providers, server
+from marketplace_mcp.providers import japan, world
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +51,8 @@ def test_decision_register_matches_installed_bindings():
             if row["modules"]:
                 assert row["evidence"] in {"discovery", "fixture", "live"}, row
                 integrated.update(row["modules"].split(";"))
-    assert integrated == set(profiles()) | {"funpay"}
+    international = {key for key, country in world.LOCAL} | {"idealo", "walmart", "digikala"}
+    assert integrated == set(profiles()) | {"funpay"} | set(japan.STORES) | international
 
 
 def test_optional_bindings_are_explicit_disabled_and_roundtrip():

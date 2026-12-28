@@ -19,7 +19,17 @@ async def main():
     scope = {"headers": [], "actor": None}
     async with app.router.lifespan_context(app):
         tools = await connector.discover(scope, project)
-        assert [tool.name for tool in tools] == ["marketplace_search"]
+        assert {tool.name for tool in tools} == {"marketplace_search", "marketplace_list_regions",
+                                                "marketplace_list_platforms", "marketplace_search_region"}
+        regions = await connector.call(scope, "marketplace_list_regions", {})
+        assert any(row["country"] == "JP" for row in regions.structuredContent["regions"])
+        filters = {"country": "CN", "category": "wholesale"}
+        stores = await connector.call(scope, "marketplace_list_platforms", filters)
+        assert [row["id"] for row in stores.structuredContent["platforms"]] == ["1688"]
+        page = await connector.call(scope, "marketplace_search_region", {**filters, "query": "tea"})
+        assert page.structuredContent["results"][0]["status"] == "desktop_required"
+        bad = await connector.call(scope, "marketplace_search_region", {**filters, "query": "tea", "limit": 11})
+        assert bad.isError
         arguments = {"query": "kettle", "platform": "avito"}
         result = await connector.call(scope, "marketplace_search", arguments)
         assert result.structuredContent["status"] == "desktop_required"

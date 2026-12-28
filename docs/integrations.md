@@ -14,13 +14,14 @@ Use the [selection criteria](selection.md) to compare alternatives. The [Hall of
 | Wildberries, Yandex Market, Avito · RU | `ru` → `wb_search`, `yandex_search`, `avito_search` | `YegorMy/marketplace-mcp`, `Ascard/mcp-avito` | Previous merchant/account templates are not proof of public product discovery. Test destination and inactive ads. |
 | Groceries · RU | `ru` → `lavka_search`, `pyaterochka_search`, `yandex_eda_search` | Local store or partner APIs welcome | Check store, pack size, regular versus conditional prices and delivery coverage. Not an order quote. |
 | Electronics and pharmacy · RU | `ru` → `dns_search`, `apteka_search` | Regional catalogs welcome | Check retail stock and distinguish starting prices; no substitutions or purchases. |
-| China and cross-border | `ru` → `taobao_search` (CNY), `aliexpress_search` (RUB) | `zen-studio-labs/taobao-tmall-mcp`, `goesByhc/cn-scraper-mcp`, `justinritchie/aliexpress-mcp-server` | Compare local versus hosted access, Chinese search terms, shipping and CAD pricing. JD and 1688 remain open. |
+| China and cross-border | `ru` → `taobao_search` (CNY), `aliexpress_search` (RUB); private JD and AliExpress CA | `zen-studio-labs/taobao-tmall-mcp`, `goesByhc/cn-scraper-mcp` | Compare local versus hosted access, Chinese search terms, shipping and CAD pricing. 1688 remains browser-only. |
 | eBay · US | `ebay` → `ebay_search` | `eBay/npm-public-api-mcp` for API reference | Dedicated Browse search instead of a generic API caller or a seller OAuth session. Verify live results with an authorized app. |
 | Digital goods | Native `funpay` with `funpayparsers`; native `plati` | `LIMBODS/FunPayAPI`, `Ernieleo/digiseller-api-python` | Do not add seller automation to browse public listings. |
-| Etsy | None | `aserper/etsy-mcp`, `administrativetrick/etsy-mcp-server` | Old unverified npm alias removed. Verify official authorization, package identity and search-only permissions. |
-| Amazon and Walmart | None | `ncosic/logimu-shopping-mcp`, `cosjef/keepa_MCP`, Kompy | Separate price history from current quotes and check quotas. |
-| Resale and regional comparison | None beyond Avito | `jlsookiki/secondhand-mcp`, `estebansuero/mercadillo`, `idealo/mcp-server-guide`, `mmdju/digikala-mcp` | Need market-specific examples, account boundaries and currency units. |
-| Convenience stores · JP | None | [Open targets](roadmap.md#community-targets) | Propose buyer sources for FamilyMart, 7-Eleven and Lawson. A catalog page is not proof of permitted programmatic access. |
+| Etsy | Private `aserper/etsy-mcp` | `administrativetrick/etsy-mcp-server` | Old unverified npm alias removed. Verify official authorization, package identity and search-only permissions. |
+| Amazon, Flipkart and Walmart | India module; Logimu with authorization; private Keepa history | Kompy | Separate price history from current quotes and check quotas. |
+| Resale and regional comparison | Private secondhand and mercadillo; optional idealo and Digikala | [Verification limits](regions.md) | Need market-specific examples, account boundaries and currency units. |
+| Convenience stores · JP | Official FamilyMart, 7-Eleven and Lawson category pages | [Coverage](platforms.md#japan) | First page only. No branch inventory or delivery claims. |
+| Retail · JP | Rakuten Ichiba Desktop search | Official Item Search API | Requires authorized credentials for API search. |
 
 ## Reading the CSV
 

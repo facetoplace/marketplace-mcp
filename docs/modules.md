@@ -1,10 +1,10 @@
 # Optional search modules
 
-Both providers run as independent local stdio processes, **disabled by default**. The main environment does not install them. All 12 search tools were discovered locally on 2026-12-27. This tests protocol compatibility, not live stock, pricing or service availability. [Selection rationale](integrations.md) · [Platform IDs](platforms.md)
+Both providers run as independent local stdio processes, **disabled by default**. The main environment does not install them. Discovery covered 12 bindings on 2026-12-27 and 38 more on 2026-12-28. See [regional routes and optional providers](regions.md). This tests protocol compatibility, not live stock, pricing or service availability. [Selection rationale](integrations.md) · [Platform IDs](platforms.md)
 
 | Module | Pinned source | Role and requirements |
 | --- | --- | --- |
-| `ru` | [Vladimir-Human/ru-marketplace-mcp](https://github.com/Vladimir-Human/ru-marketplace-mcp) · [3.1.2](../config/requirements-ru.txt) | Eleven individual store executables. Some require a browser or a supported geographic area. No automatic browser setup. |
+| `ru` | [Vladimir-Human/ru-marketplace-mcp](https://github.com/Vladimir-Human/ru-marketplace-mcp) · [3.1.2](../config/requirements-ru.txt) | 49 store bindings including Taobao. Some require a browser or a supported geographic area. No automatic browser setup. |
 | `ebay` | [cunicopia-dev/ebay-mcp](https://github.com/cunicopia-dev/ebay-mcp/tree/e2a455626c2e149b9e21b588e193a35860a4e9d4) · [Git commit](../config/requirements-ebay.txt) | US Browse search, not the similarly named npm tool. Requires Git for installation and an authorized eBay application for live queries. |
 
 ## Install only what you need

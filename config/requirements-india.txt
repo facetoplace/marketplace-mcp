@@ -1,0 +1,1 @@
+shopping-mcp @ git+https://github.com/Nuu-maan/shopping-mcp.git@67cae9f2741849e0d149658b626a5db4ac981cbb
