@@ -60,6 +60,13 @@ from this checkout. It uses the actual registry, an ephemeral key and an in-proc
 transport. It does not contact stores or require a running gateway. After activation,
 restart the gateway and refresh tool discovery in Neron Agent.
 
+## Release checks and rollback
+
+1. Record the running versions and allowed store IDs without secrets. Test the provider in isolation with the existing single-tool gateway policy. Check that private profiles are absent and paid integrations are disabled unless authorized.
+2. Run `scripts/check_ecosystem.py` against the proposed gateway registry. It checks the four public tools, no writes, signed calls, invalid inputs and the single-tool fallback without touching production.
+3. After approval, update the provider first, then the Marketplace entry in the gateway. Preserve other projects. Refresh agent discovery and check the four names from a new session. Test one successful search, a partial result and a Desktop handoff without opening a browser.
+4. On regression, restore only `{"search":"public"}` in the Marketplace tool policy with `writes: []`. Check that regional calls are denied and single-store search works. Restore the previous compatible provider if needed. Refresh discovery again and record the outcome.
+
 ## Agent workflow
 
 For a country or category, discover `facetoplace_marketplace_list_regions`, then `facetoplace_marketplace_list_platforms` and `facetoplace_marketplace_search_region`. Follow the [regional workflow](regions.md); check each result separately. For a named store or an older deployment, use single-store search.

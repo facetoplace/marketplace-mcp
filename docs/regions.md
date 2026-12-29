@@ -16,7 +16,7 @@ On [Ecosystem](ecosystem.md), prefix these names with `marketplace_`. Use `marke
 | `local_mcp` | Private stdio only. Regional calls return `explicit_search_required`; confirm browser use or fees before individual search. |
 | `not_configured` | Disabled or missing. Listed separately, not paged as an active store. |
 
-Inspect every result even on `complete`. A timeout, challenge, `parser_drift` or missing credentials is not a zero-result search. Do not mix currencies, treat historical prices as offers, or retry blocked sessions automatically.
+Inspect every result even on `complete`. A timeout, challenge, `parser_drift` or missing credentials is not a zero-result search. Regional search admits six store calls per process. A timed-out call keeps its slot until it finishes. When all slots are occupied, new store calls return `busy` without queuing. Keep successful results and offer to try the affected stores later. Do not mix currencies, treat historical prices as offers, or retry blocked sessions automatically.
 
 ## Coverage and setup
 

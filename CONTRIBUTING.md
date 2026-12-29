@@ -2,6 +2,12 @@
 
 Start with the [quick start](docs/quickstart.md) and [current platform catalog](docs/platforms.md). A provider must be useful to a buyer: seller inventory access alone does not demonstrate buyer search.
 
+## Agent-assisted contributions
+
+The [Ecosystem contribution policy](config/ecosystem-contributions.json) limits agent-assisted draft PRs to this public upstream, the listed paths and a dedicated `marketplace/<slug>` branch. This is not a restriction on ordinary human contributions. Run offline tests, use synthetic or sanitized fixtures and document regional limitations. Review the entire commit history and authorship before publishing a branch. Never include customer searches, personal data, private code, browser sessions or secrets.
+
+Neron checks the registered policy against this file on the upstream base branch. Approve a push and a draft PR separately. No automatic merge. When the policy or public status cannot be verified, keep the changes local.
+
 ## Pick a community target
 
 Choose a [chain and country](docs/roadmap.md#community-targets) or propose a new pair. Search existing issues for the chain ID and country first. If someone is already working on it, offer a specific contribution there. Otherwise open a **Provider contribution** issue, for example `[JP] familymart: regional product fixtures`.

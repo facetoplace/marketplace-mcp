@@ -1,5 +1,7 @@
 import asyncio
 import json
+from concurrent.futures import Future
+from threading import BoundedSemaphore
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -40,6 +42,29 @@ def test_regional_pages_isolate_failures_and_never_fan_out_to_disabled_stores():
         assert first["next_offset"] == 3 and len(first["results"]) == 3
         last = regions.search_region("US", "retail", "shoe", offset=first["next_offset"])
         assert not {row["platform"] for row in first["results"]}.intersection(row["platform"] for row in last["results"])
+
+
+def test_timed_out_work_holds_capacity_until_finished():
+    slow = Future()
+    slow.set_running_or_notify_cancel()
+    fast = Future()
+    fast.set_result({"platform": "familymart", "status": "ok", "offers": [{"price": 150}]})
+    failed = Future()
+    failed.set_exception(RuntimeError("private"))
+    recovered = Future()
+    recovered.set_result({"platform": "seven_eleven", "status": "ok", "offers": []})
+    with patch.object(regions, "_slots", BoundedSemaphore(2)), patch.object(regions, "PAGE_TIMEOUT", 0), patch.object(
+        regions._pool, "submit", side_effect=[slow, fast, failed, recovered]
+    ) as submit:
+        page = regions.search_region("JP", "convenience", "onigiri")
+        assert page["status"] == "partial" and "private" not in str(page)
+        assert [item["status"] for item in page["results"]] == ["timeout", "ok", "unavailable"]
+        assert page["results"][1]["offers"][0]["price"] == 150
+        assert regions._slots.acquire(blocking=False)
+        busy = regions.search_region("JP", "convenience", "onigiri")
+        assert all(item["status"] == "busy" for item in busy["results"]) and submit.call_count == 3
+        slow.set_result({})
+        assert regions._submit().result() == recovered.result()
 
 
 def test_all_additional_ru_contracts_and_special_inputs():

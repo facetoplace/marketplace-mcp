@@ -1,0 +1,22 @@
+{
+  "project": "marketplace",
+  "repository": "facetoplace/marketplace-mcp",
+  "repository_id": 1513575170,
+  "base": "main",
+  "guide": "CONTRIBUTING.md",
+  "checks": ["offline_tests", "sanitized_fixtures", "document_limits"],
+  "paths": [
+    "src/marketplace_mcp/providers/*.py",
+    "src/marketplace_mcp/regions.py",
+    "src/marketplace_mcp/registry.py",
+    "src/marketplace_mcp/external.py",
+    "src/marketplace_mcp/ecosystem_provider.py",
+    "src/marketplace_mcp/server.py",
+    "tests/test_*.py",
+    "config/external_servers.json",
+    "docs/platforms.md",
+    "docs/regions.md",
+    "docs/integrations.md",
+    "docs/integrations.csv"
+  ]
+}

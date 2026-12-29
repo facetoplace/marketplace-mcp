@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
+from threading import BoundedSemaphore
 
 from . import external
 from .providers import ebay, japan, ru, world
@@ -23,7 +24,22 @@ for group, stores in ru.ADDITIONAL.items():
 DESKTOP = {"ozon", "wildberries", "avito", "pyaterochka", "dns", "apteka", "aliexpress", "taobao"}
 INPUTS = {"cian": "deal:region, e.g. rent:1, daily:2 or sale:1", "detmir": "category alias, e.g. pups",
           "keepa": "US ASIN, not a current offer", "facebook_marketplace": "City, ST:query"}
-_pool = ThreadPoolExecutor(max_workers=6, thread_name_prefix="market-region")
+WORKERS = 6
+PAGE_TIMEOUT = 20
+_pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="market-region")
+_slots = BoundedSemaphore(WORKERS)
+
+
+def _submit(*args):
+    if not _slots.acquire(blocking=False):
+        return None
+    try:
+        job = _pool.submit(_one, *args)
+    except RuntimeError:
+        _slots.release()
+        return None
+    job.add_done_callback(lambda completed: _slots.release())
+    return job
 
 
 def markets_for(platform):
@@ -130,13 +146,15 @@ def search_region(country, category, query, limit=3, offset=0, jp_category=None,
     rows = list_platforms(country, category, local=local)["platforms"]
     enabled = [row for row in rows if row["enabled"]]
     batch = enabled[offset:offset + 3]
-    jobs = [_pool.submit(_one, row, query, limit, jp_category, local) for row in batch]
-    done, pending = wait(jobs, timeout=20)
+    jobs = [_submit(row, query, limit, jp_category, local) for row in batch]
+    done, pending = wait([job for job in jobs if job is not None], timeout=PAGE_TIMEOUT)
     for job in pending:
         job.cancel()
     results = []
     for row, job in zip(batch, jobs):
-        if job not in done or job.exception():
+        if job is None:
+            results.append({"platform": row["id"], "status": "busy"})
+        elif job not in done or job.cancelled() or job.exception():
             results.append({"platform": row["id"], "status": "timeout" if job not in done else "unavailable"})
         else:
             results.append(job.result())
