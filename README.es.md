@@ -36,26 +36,26 @@ o comparar ofertas entre varios.
 
 | Mercado / plataformas | Códigos de país | Cómo buscar |
 | --- | --- | --- |
-| Rusia | `RU` | Plati y FunPay integrados. Módulos opcionales para Magnit, Yandex Market, farmacias y más. La búsqueda regional devuelve enlaces para Ozon, Wildberries y Avito. |
-| Japón | `JP` | Búsqueda por categoría en 7-Eleven, FamilyMart y Lawson. Rakuten se abre en el navegador. |
-| India · Amazon.in, Flipkart | `IN` | Módulo opcional para ambas tiendas; precios en INR verificados en vivo. |
-| China | `CN` | Módulos locales para JD y Taobao. La búsqueda regional devuelve enlaces para Taobao, 1688 y Xiaohongshu. |
-| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | Logimu con autorización: `AU BR CA DE ES FR GB IT JP MX US`. Navegador en los demás mercados. |
-| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | API con autorización en EE. UU.; navegador en los demás mercados. |
-| idealo | `AT DE ES FR GB IT` | Servicio opcional con autorización. |
-| Walmart (Logimu) | `US` | Servicio opcional con autorización. |
-| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | Módulos locales privados |
-| Wallapop, Vinted | `ES` | Módulos locales privados |
-| AliExpress Canada | `CA` | Módulos locales privados |
-| Digikala | `IR` | Módulo opcional; búsqueda en vivo aún sin verificar. |
-| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | Solo enlace al navegador. |
-| Shopee | `BR ID MY PH SG TH TW VN` | Solo enlace al navegador. |
-| Lazada | `ID MY PH SG TH VN` | Solo enlace al navegador. |
-| Noon | `AE EG SA` | Solo enlace al navegador. |
-| Jumia | `EG KE NG` | Solo enlace al navegador. |
-| Coupang | `KR` | Solo enlace al navegador. |
-| Kaspi | `KZ` | Solo enlace al navegador. |
-| Trendyol | `TR` | Solo enlace al navegador. |
+| Rusia | 🇷🇺 `RU` | Plati y FunPay integrados. Módulos opcionales para Magnit, Yandex Market, farmacias y más. La búsqueda regional devuelve enlaces para Ozon, Wildberries y Avito. |
+| Japón | 🇯🇵 `JP` | Búsqueda por categoría en 7-Eleven, FamilyMart y Lawson. Rakuten se abre en el navegador. |
+| India · Amazon.in, Flipkart | 🇮🇳 `IN` | Módulo opcional para ambas tiendas; precios en INR verificados en vivo. |
+| China | 🇨🇳 `CN` | Módulos locales para JD y Taobao. La búsqueda regional devuelve enlaces para Taobao, 1688 y Xiaohongshu. |
+| Amazon | 🇦🇪 `AE` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇧🇷 `BR` · 🇨🇦 `CA` · 🇩🇪 `DE` · 🇪🇬 `EG` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇪 `IE` · 🇮🇳 `IN` · 🇮🇹 `IT` · 🇯🇵 `JP` · 🇲🇽 `MX` · 🇳🇱 `NL` · 🇵🇱 `PL` · 🇸🇦 `SA` · 🇸🇪 `SE` · 🇸🇬 `SG` · 🇹🇷 `TR` · 🇺🇸 `US` · 🇿🇦 `ZA` | Logimu con autorización: `AU BR CA DE ES FR GB IT JP MX US`. Navegador en los demás mercados. |
+| eBay | 🇦🇹 `AT` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇨🇦 `CA` · 🇨🇭 `CH` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇭🇰 `HK` · 🇮🇪 `IE` · 🇮🇹 `IT` · 🇲🇾 `MY` · 🇳🇱 `NL` · 🇵🇭 `PH` · 🇵🇱 `PL` · 🇸🇬 `SG` · 🇹🇼 `TW` · 🇺🇸 `US` | API con autorización en EE. UU.; navegador en los demás mercados. |
+| idealo | 🇦🇹 `AT` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇹 `IT` | Servicio opcional con autorización. |
+| Walmart (Logimu) | 🇺🇸 `US` | Servicio opcional con autorización. |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | 🇺🇸 `US` | Módulos locales privados |
+| Wallapop, Vinted | 🇪🇸 `ES` | Módulos locales privados |
+| AliExpress Canada | 🇨🇦 `CA` | Módulos locales privados |
+| Digikala | 🇮🇷 `IR` | Módulo opcional; búsqueda en vivo aún sin verificar. |
+| Mercado Libre / Livre | 🇦🇷 `AR` · 🇧🇷 `BR` · 🇨🇱 `CL` · 🇨🇴 `CO` · 🇪🇨 `EC` · 🇲🇽 `MX` · 🇵🇪 `PE` · 🇺🇾 `UY` | Solo enlace al navegador. |
+| Shopee | 🇧🇷 `BR` · 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇹🇼 `TW` · 🇻🇳 `VN` | Solo enlace al navegador. |
+| Lazada | 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇻🇳 `VN` | Solo enlace al navegador. |
+| Noon | 🇦🇪 `AE` · 🇪🇬 `EG` · 🇸🇦 `SA` | Solo enlace al navegador. |
+| Jumia | 🇪🇬 `EG` · 🇰🇪 `KE` · 🇳🇬 `NG` | Solo enlace al navegador. |
+| Coupang | 🇰🇷 `KR` | Solo enlace al navegador. |
+| Kaspi | 🇰🇿 `KZ` | Solo enlace al navegador. |
+| Trendyol | 🇹🇷 `TR` | Solo enlace al navegador. |
 
 ### Próximos objetivos
 

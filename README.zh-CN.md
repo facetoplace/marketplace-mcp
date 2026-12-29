@@ -26,26 +26,26 @@ Marketplace MCP 是一个模块化的 [MCP](https://modelcontextprotocol.io) 服
 
 | 市场 / 平台 | 国家或地区代码 | 搜索方式 |
 | --- | --- | --- |
-| 俄罗斯 | `RU` | 内置 Plati 和 FunPay。Magnit、Yandex Market、药店等可通过模块接入。区域搜索为 Ozon、Wildberries 和 Avito 返回浏览器链接。 |
-| 日本 | `JP` | 内置 7-Eleven、FamilyMart 和 Lawson 的分类搜索。Rakuten 通过浏览器访问。 |
-| 印度 · Amazon.in, Flipkart | `IN` | 两个平台均有可选模块，已验证实时印度卢比价格。 |
-| 中国 | `CN` | 京东和淘宝可使用本地模块。区域搜索为淘宝、1688 和小红书返回链接。 |
-| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | 以下市场可授权使用 Logimu: `AU BR CA DE ES FR GB IT JP MX US`. 其余市场通过浏览器访问。 |
-| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | 美国可授权使用 API，其余市场通过浏览器访问。 |
-| idealo | `AT DE ES FR GB IT` | 可选服务，需要授权。 |
-| Walmart (Logimu) | `US` | 可选服务，需要授权。 |
-| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | 私有本地模块 |
-| Wallapop, Vinted | `ES` | 私有本地模块 |
-| AliExpress Canada | `CA` | 私有本地模块 |
-| Digikala | `IR` | 可选模块，尚未验证实时搜索。 |
-| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | 仅提供浏览器链接。 |
-| Shopee | `BR ID MY PH SG TH TW VN` | 仅提供浏览器链接。 |
-| Lazada | `ID MY PH SG TH VN` | 仅提供浏览器链接。 |
-| Noon | `AE EG SA` | 仅提供浏览器链接。 |
-| Jumia | `EG KE NG` | 仅提供浏览器链接。 |
-| Coupang | `KR` | 仅提供浏览器链接。 |
-| Kaspi | `KZ` | 仅提供浏览器链接。 |
-| Trendyol | `TR` | 仅提供浏览器链接。 |
+| 俄罗斯 | 🇷🇺 `RU` | 内置 Plati 和 FunPay。Magnit、Yandex Market、药店等可通过模块接入。区域搜索为 Ozon、Wildberries 和 Avito 返回浏览器链接。 |
+| 日本 | 🇯🇵 `JP` | 内置 7-Eleven、FamilyMart 和 Lawson 的分类搜索。Rakuten 通过浏览器访问。 |
+| 印度 · Amazon.in, Flipkart | 🇮🇳 `IN` | 两个平台均有可选模块，已验证实时印度卢比价格。 |
+| 中国 | 🇨🇳 `CN` | 京东和淘宝可使用本地模块。区域搜索为淘宝、1688 和小红书返回链接。 |
+| Amazon | 🇦🇪 `AE` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇧🇷 `BR` · 🇨🇦 `CA` · 🇩🇪 `DE` · 🇪🇬 `EG` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇪 `IE` · 🇮🇳 `IN` · 🇮🇹 `IT` · 🇯🇵 `JP` · 🇲🇽 `MX` · 🇳🇱 `NL` · 🇵🇱 `PL` · 🇸🇦 `SA` · 🇸🇪 `SE` · 🇸🇬 `SG` · 🇹🇷 `TR` · 🇺🇸 `US` · 🇿🇦 `ZA` | 以下市场可授权使用 Logimu: `AU BR CA DE ES FR GB IT JP MX US`. 其余市场通过浏览器访问。 |
+| eBay | 🇦🇹 `AT` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇨🇦 `CA` · 🇨🇭 `CH` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇭🇰 `HK` · 🇮🇪 `IE` · 🇮🇹 `IT` · 🇲🇾 `MY` · 🇳🇱 `NL` · 🇵🇭 `PH` · 🇵🇱 `PL` · 🇸🇬 `SG` · 🇹🇼 `TW` · 🇺🇸 `US` | 美国可授权使用 API，其余市场通过浏览器访问。 |
+| idealo | 🇦🇹 `AT` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇹 `IT` | 可选服务，需要授权。 |
+| Walmart (Logimu) | 🇺🇸 `US` | 可选服务，需要授权。 |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | 🇺🇸 `US` | 私有本地模块 |
+| Wallapop, Vinted | 🇪🇸 `ES` | 私有本地模块 |
+| AliExpress Canada | 🇨🇦 `CA` | 私有本地模块 |
+| Digikala | 🇮🇷 `IR` | 可选模块，尚未验证实时搜索。 |
+| Mercado Libre / Livre | 🇦🇷 `AR` · 🇧🇷 `BR` · 🇨🇱 `CL` · 🇨🇴 `CO` · 🇪🇨 `EC` · 🇲🇽 `MX` · 🇵🇪 `PE` · 🇺🇾 `UY` | 仅提供浏览器链接。 |
+| Shopee | 🇧🇷 `BR` · 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇹🇼 `TW` · 🇻🇳 `VN` | 仅提供浏览器链接。 |
+| Lazada | 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇻🇳 `VN` | 仅提供浏览器链接。 |
+| Noon | 🇦🇪 `AE` · 🇪🇬 `EG` · 🇸🇦 `SA` | 仅提供浏览器链接。 |
+| Jumia | 🇪🇬 `EG` · 🇰🇪 `KE` · 🇳🇬 `NG` | 仅提供浏览器链接。 |
+| Coupang | 🇰🇷 `KR` | 仅提供浏览器链接。 |
+| Kaspi | 🇰🇿 `KZ` | 仅提供浏览器链接。 |
+| Trendyol | 🇹🇷 `TR` | 仅提供浏览器链接。 |
 
 ### 下一步计划
 

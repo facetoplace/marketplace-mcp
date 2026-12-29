@@ -26,26 +26,26 @@ A modular [MCP](https://modelcontextprotocol.io) server for **searching and comp
 
 | Market / stores | Country codes | Search access |
 | --- | --- | --- |
-| Russia | `RU` | Plati and FunPay built in. Modules for Magnit, Yandex Market, pharmacies and more. Regional search returns links for Ozon, Wildberries and Avito. |
-| Japan | `JP` | Built-in category search at 7-Eleven, FamilyMart and Lawson. Rakuten uses the browser. |
-| India · Amazon.in, Flipkart | `IN` | Optional module for both stores; live INR prices verified. |
-| China | `CN` | Local modules for JD and Taobao. Regional links for Taobao, 1688 and Xiaohongshu. |
-| Amazon | `AE AU BE BR CA DE EG ES FR GB IE IN IT JP MX NL PL SA SE SG TR US ZA` | Authorized Logimu access: `AU BR CA DE ES FR GB IT JP MX US`. Browser elsewhere. |
-| eBay | `AT AU BE CA CH DE ES FR GB HK IE IT MY NL PH PL SG TW US` | US API with credentials; browser elsewhere. |
-| idealo | `AT DE ES FR GB IT` | Optional service with authorization. |
-| Walmart (Logimu) | `US` | Optional service with authorization. |
-| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | `US` | Private local modules |
-| Wallapop, Vinted | `ES` | Private local modules |
-| AliExpress Canada | `CA` | Private local modules |
-| Digikala | `IR` | Optional module; live search unverified. |
-| Mercado Libre / Livre | `AR BR CL CO EC MX PE UY` | Browser link only. |
-| Shopee | `BR ID MY PH SG TH TW VN` | Browser link only. |
-| Lazada | `ID MY PH SG TH VN` | Browser link only. |
-| Noon | `AE EG SA` | Browser link only. |
-| Jumia | `EG KE NG` | Browser link only. |
-| Coupang | `KR` | Browser link only. |
-| Kaspi | `KZ` | Browser link only. |
-| Trendyol | `TR` | Browser link only. |
+| Russia | 🇷🇺 `RU` | Plati and FunPay built in. Modules for Magnit, Yandex Market, pharmacies and more. Regional search returns links for Ozon, Wildberries and Avito. |
+| Japan | 🇯🇵 `JP` | Built-in category search at 7-Eleven, FamilyMart and Lawson. Rakuten uses the browser. |
+| India · Amazon.in, Flipkart | 🇮🇳 `IN` | Optional module for both stores; live INR prices verified. |
+| China | 🇨🇳 `CN` | Local modules for JD and Taobao. Regional links for Taobao, 1688 and Xiaohongshu. |
+| Amazon | 🇦🇪 `AE` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇧🇷 `BR` · 🇨🇦 `CA` · 🇩🇪 `DE` · 🇪🇬 `EG` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇪 `IE` · 🇮🇳 `IN` · 🇮🇹 `IT` · 🇯🇵 `JP` · 🇲🇽 `MX` · 🇳🇱 `NL` · 🇵🇱 `PL` · 🇸🇦 `SA` · 🇸🇪 `SE` · 🇸🇬 `SG` · 🇹🇷 `TR` · 🇺🇸 `US` · 🇿🇦 `ZA` | Authorized Logimu access: `AU BR CA DE ES FR GB IT JP MX US`. Browser elsewhere. |
+| eBay | 🇦🇹 `AT` · 🇦🇺 `AU` · 🇧🇪 `BE` · 🇨🇦 `CA` · 🇨🇭 `CH` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇭🇰 `HK` · 🇮🇪 `IE` · 🇮🇹 `IT` · 🇲🇾 `MY` · 🇳🇱 `NL` · 🇵🇭 `PH` · 🇵🇱 `PL` · 🇸🇬 `SG` · 🇹🇼 `TW` · 🇺🇸 `US` | US API with credentials; browser elsewhere. |
+| idealo | 🇦🇹 `AT` · 🇩🇪 `DE` · 🇪🇸 `ES` · 🇫🇷 `FR` · 🇬🇧 `GB` · 🇮🇹 `IT` | Optional service with authorization. |
+| Walmart (Logimu) | 🇺🇸 `US` | Optional service with authorization. |
+| Etsy, Facebook Marketplace, Depop, Poshmark, Keepa | 🇺🇸 `US` | Private local modules |
+| Wallapop, Vinted | 🇪🇸 `ES` | Private local modules |
+| AliExpress Canada | 🇨🇦 `CA` | Private local modules |
+| Digikala | 🇮🇷 `IR` | Optional module; live search unverified. |
+| Mercado Libre / Livre | 🇦🇷 `AR` · 🇧🇷 `BR` · 🇨🇱 `CL` · 🇨🇴 `CO` · 🇪🇨 `EC` · 🇲🇽 `MX` · 🇵🇪 `PE` · 🇺🇾 `UY` | Browser link only. |
+| Shopee | 🇧🇷 `BR` · 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇹🇼 `TW` · 🇻🇳 `VN` | Browser link only. |
+| Lazada | 🇮🇩 `ID` · 🇲🇾 `MY` · 🇵🇭 `PH` · 🇸🇬 `SG` · 🇹🇭 `TH` · 🇻🇳 `VN` | Browser link only. |
+| Noon | 🇦🇪 `AE` · 🇪🇬 `EG` · 🇸🇦 `SA` | Browser link only. |
+| Jumia | 🇪🇬 `EG` · 🇰🇪 `KE` · 🇳🇬 `NG` | Browser link only. |
+| Coupang | 🇰🇷 `KR` | Browser link only. |
+| Kaspi | 🇰🇿 `KZ` | Browser link only. |
+| Trendyol | 🇹🇷 `TR` | Browser link only. |
 
 ### Where we’re headed
 
